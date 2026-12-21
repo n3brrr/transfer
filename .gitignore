@@ -6,3 +6,5 @@ dist-server
 !.env.example
 tmp/
 .superpowers
+.claude/settings.local.json
+CLAUDE.local.md
