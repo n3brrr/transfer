@@ -64,7 +64,7 @@ Las reglas completas (flujo por tareas, git, tests, entorno) están en `docs/flu
 - `docs/feature-map.md`: features, carpetas, tests y dependencias.
 - `docs/runbooks/`: reproducir bugs, verificar cambios y depurar.
 - `docs/arranque.md`: cómo arrancarlo en casa. `docs/seguridad.md`: análisis de seguridad y riesgos aceptados.
-- `.claude/skills/`: procedimientos repetibles (verificar cambios, añadir un mensaje de protocolo, añadir una feature).
+- `.claude/skills/`: procedimientos repetibles (verificar cambios, añadir un mensaje de protocolo, añadir una feature) y tres guías copiadas de pstack (`typescript-best-practices`, `principle-type-system-discipline`, `principle-subtract-before-you-add`).
 
 ## Estado actual
 
