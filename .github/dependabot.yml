@@ -1,10 +1,24 @@
 version: 2
 updates:
-  - package-ecosystem: 'npm' # cambia según tu stack: pip, maven, gomod...
+  - package-ecosystem: 'npm'
     directory: '/'
     schedule:
       interval: 'weekly'
+    groups:
+      npm-menores:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+      # Aparte, para que un cambio incompatible no bloquee los menores
+      npm-mayores:
+        patterns: ['*']
+        update-types: ['major']
+      npm-seguridad:
+        applies-to: security-updates
+        patterns: ['*']
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
       interval: 'weekly'
+    groups:
+      actions:
+        patterns: ['*']
