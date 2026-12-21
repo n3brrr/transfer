@@ -1,6 +1,6 @@
 version: 2
 updates:
-  - package-ecosystem: 'npm' # cambia según tu stack: pip, maven, gomod...
+  - package-ecosystem: 'npm'
     directory: '/'
     schedule:
       interval: 'weekly'
