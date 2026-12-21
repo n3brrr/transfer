@@ -16,7 +16,7 @@ Objetivo: tener un caso que falle de forma repetible antes de tocar código.
 
 ## Antes de tocar código
 
-- Escribir el test que lo cubra si el bug es importante (ver `CLAUDE.md`, sección de tests). Hoy los tests están aplazados: en ese caso, dejar el paso de reproducción anotado en el commit o en `docs/plan.md`.
+- Escribir el test que lo cubra si el bug es importante (ver `docs/flujo-de-trabajo.md`, sección "Tests"). Hoy los tests están aplazados: en ese caso, dejar el paso de reproducción anotado en el commit o en `docs/plan.md`.
 - Si no se reproduce después de dos intentos, parar y explicar qué se ha probado. No seguir cambiando código a ciegas.
 
 ## Trampas

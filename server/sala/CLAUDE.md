@@ -12,5 +12,5 @@ Invariantes:
 Trampas conocidas:
 
 - No registrar el token completo en logs; `shared/token/token.ts` lo normaliza, pero el servidor nunca lo imprime.
-- Un token que no existe responde con el código `not_found`. No añadir códigos que distingan "no existe" de "caducado": revelarían qué tokens hubo.
+- Los códigos `not_found`, `full` y `expired` son distintos: es un riesgo aceptado (`docs/seguridad.md`). No añadir códigos que revelen más.
 - La IP viene de `X-Forwarded-For` solo si `TRUST_PROXY=1` (detrás de Caddy). Sin el proxy, cualquiera puede falsear esa cabecera (`server/index.ts`).

@@ -10,7 +10,7 @@
 
 **Diseño:** acordado en conversación (no hay spec escrita). Lo esencial está en "Reglas generales".
 
-**Antes de cada tarea:** leer `CLAUDE.md` (o `AGENTS.md`, son iguales). Todas las rutas de este plan son relativas a la carpeta del proyecto `proyectos/transferir/`.
+**Antes de cada tarea:** leer `CLAUDE.md` (o `AGENTS.md`, son iguales). Todas las rutas de este plan son relativas a la carpeta del proyecto.
 
 ## Reglas generales
 
@@ -19,9 +19,9 @@
 - Token: 8 caracteres del alfabeto `23456789ABCDEFGHJKMNPQRSTUVWXYZ`, se muestra como `XXXX-XXXX`.
 - Token caduca a los **5 min** si nadie se une. Sala de **máximo 2** dispositivos. Tras unirse, el token no admite dispositivos nuevos.
 - Si un dispositivo se cae, la sala le espera **2 min** (reconexión con el mismo `deviceId`).
-- Máximo **5 intentos fallidos** de unirse por IP y minuto.
+- Máximo **20 intentos fallidos** de unirse por IP y minuto.
 - Los dos dispositivos son iguales: ambos añaden, quitan, descargan.
-- Archivos: bloques de **16 KB**, una transferencia a la vez por sentido, sin reanudar si se corta.
+- Archivos: bloques de **64 KB**, una transferencia a la vez por sentido. Si se corta la conexión, la descarga se reanuda si el otro dispositivo vuelve en 2 min.
 - Textos: máximo **1 MB** por fragmento.
 - Tests: pocos, solo de lo importante, todos en `tests/`.
 - Textos de la interfaz en español y cortos.
