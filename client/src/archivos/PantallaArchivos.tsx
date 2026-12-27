@@ -126,6 +126,7 @@ function useCompletados(sala: Sala, cancelados: React.RefObject<Set<string>>) {
         }),
       3500,
     )
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- compara dos momentos: solo cuenta cuando cambian las transferencias
   }, [sala.transfers])
 
   return hechos

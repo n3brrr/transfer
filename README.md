@@ -148,7 +148,7 @@ Detrás de Caddy, con un dominio de [DuckDNS](https://www.duckdns.org/) y acceso
 | `pnpm start`        | Ejecuta el servidor sirviendo `client/dist` (tras `pnpm build`).             |
 | `pnpm test`         | Tests con Vitest. `pnpm test:coverage` mide además la cobertura.             |
 | `pnpm typecheck`    | Comprueba los tipos de todo el proyecto.                                     |
-| `pnpm lint`         | Comprueba el formato (Prettier) y las reglas de arquitectura.                |
+| `pnpm lint`         | Formato (Prettier), fallos comunes (ESLint) y reglas de arquitectura.        |
 | `pnpm format`       | Aplica el formato con Prettier.                                              |
 | `pnpm verify`       | Tipos, formato, arquitectura, tests y builds. Ejecutar antes de cada commit. |
 
