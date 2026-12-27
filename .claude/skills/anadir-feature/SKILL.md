@@ -9,7 +9,8 @@ Antes de empezar, leer `docs/feature-map.md` (dependencias) y `docs/architecture
 
 1. **Decidir la carpeta.** Una feature es una carpeta de primer nivel en `client/src/` (p. ej. `client/src/archivos/`). El código compartido por varias features va a `client/src/transferencia/` (motor) o a `shared/` (contrato), nunca a una carpeta comodín tipo `utils` o `common`.
 2. **Respetar las dependencias.**
-   - Una feature no importa de otra feature. Lo común va al motor (`transferencia/`) o a `sala/` si es estado compartido.
+   - Una feature solo importa de las que le permite `docs/feature-map.md`. Lo común va al motor (`transferencia/`) o a `sala/` si es estado compartido.
+   - Dar de alta la carpeta nueva y sus dependencias en `PERMITIDOS` (`scripts/check-arquitectura.mjs`). Sin eso, `pnpm lint` falla en cuanto importe de otra feature.
    - Ninguna feature importa de `app/`.
    - `pnpm lint` comprueba estas reglas (chequeo de arquitectura); si falla, mover el código, no desactivar la regla.
 3. **Nombres.** Componentes `PascalCase.tsx` (`PantallaNueva.tsx`). Módulos `.ts` en kebab-case. Sin sufijos `old`, `new`, `v2`, `final`, `temp`.
