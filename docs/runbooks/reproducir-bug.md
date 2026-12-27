@@ -16,7 +16,7 @@ Objetivo: tener un caso que falle de forma repetible antes de tocar código.
 
 ## Antes de tocar código
 
-- Escribir el test que lo cubra si el bug es importante (ver `docs/estrategia-tests.md`) y comprobar que falla antes del arreglo.
+- Escribir el test que lo cubra (dónde y cómo: `docs/estrategia-tests.md`) y comprobar que falla antes del arreglo.
 - Si no se reproduce después de dos intentos, parar y explicar qué se ha probado. No seguir cambiando código a ciegas.
 
 ## Trampas

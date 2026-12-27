@@ -28,9 +28,9 @@ Cada decisión incluye su porqué. Si una cambia, actualizar también `docs/plan
 | Calidad con `tsc`, ESLint, Prettier y el chequeo de arquitectura (`scripts/check-arquitectura.mjs`).           | ESLint busca fallos (promesas sin esperar, reglas de hooks); del formato se ocupa Prettier.                                     |
 | `typescript` apunta a la API de TypeScript 6 y `@typescript/native` a TypeScript 7.                            | `typescript-eslint` aún no funciona con la 7. `tsc` sigue siendo la 7. Quitar los alias cuando la admita.                       |
 | Tests solo de lo delicado y en `tests/`.                                                                       | Se prueba lo que falla sin que se note. Ver `docs/estrategia-tests.md`.                                                         |
-| El puerto 443 solo se abre en la red de casa. Nunca redirección de puertos en el router, ni DMZ ni UPnP.       | Exposición mínima. El acceso externo es solo por el dominio y Caddy.                                                            |
+| El puerto 443 solo se abre en la red de casa. Nunca redirección de puertos en el router, ni DMZ ni UPnP.       | Exposición mínima. El modo rápido publica el 8080, también solo en casa.                                                        |
 | La CSP y las cabeceras de seguridad las pone el servidor (`server/index.ts`).                                  | Un solo sitio donde revisar la política. Ver `docs/seguridad.md`.                                                               |
-| Docker Compose con Caddy (plugin DuckDNS) para HTTPS.                                                          | Desde otro dispositivo, la API del portapapeles solo funciona con HTTPS (o `localhost`).                                        |
+| Docker Compose con Caddy (plugin DuckDNS) para HTTPS.                                                          | Desde otro dispositivo, pegar, mantener la pantalla encendida y escribir directo a disco exigen HTTPS.                          |
 
 ## Restricciones
 

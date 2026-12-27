@@ -19,5 +19,5 @@ Trampas conocidas:
 - Con la red caída, `canal.close()` no termina y su evento `close` no llega. `conexion-webrtc.ts` cierra la conexión entera y emite el evento a mano.
 - Un mensaje del canal puede llegar antes de que la UI esté lista: no asumir orden entre señalización y datos.
 - `nombre-dispositivo.ts` guarda el nombre en `localStorage` (dentro de `try/catch`) y lo limpia con `sanitizeDeviceName`. El nombre del otro dispositivo llega por el canal: también se sanea antes de mostrarlo.
-- `mensajes.ts` guarda los textos recibidos del otro lado: se validan con `transferencia/validar-entrada.ts` antes de añadirse a la lista.
+- `mensajes.ts` no guarda nada: `parseMsg` valida cada mensaje del otro lado y descarta el que no conoce. Un mensaje nuevo necesita su caso ahí.
 - Los tokens completos no se registran en consola ni en logs.

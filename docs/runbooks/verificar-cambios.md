@@ -10,13 +10,13 @@ Ejecuta, en este orden: `typecheck` (tipos), `lint` (Prettier, ESLint y chequeo 
 
 Estado de cada paso y qué comprueba realmente:
 
-| Paso           | Qué comprueba                                  | Límite                                                                     |
-| -------------- | ---------------------------------------------- | -------------------------------------------------------------------------- |
-| `typecheck`    | Tipos de todo el proyecto.                     | No detecta fallos en tiempo de ejecución.                                  |
-| `lint`         | Formato, ESLint y dependencias entre features. | ESLint detecta fallos comunes, no de lógica.                               |
-| `test`         | Vitest.                                        | No cubre la interfaz ni WebRTC. Falla si baja la cobertura de lo delicado. |
-| `build`        | Compila el cliente con Vite.                   | Detecta imports rotos, no comportamiento.                                  |
-| `build:server` | Compila el servidor.                           | Igual que el anterior.                                                     |
+| Paso            | Qué comprueba                                  | Límite                                                                     |
+| --------------- | ---------------------------------------------- | -------------------------------------------------------------------------- |
+| `typecheck`     | Tipos de todo el proyecto.                     | No detecta fallos en tiempo de ejecución.                                  |
+| `lint`          | Formato, ESLint y dependencias entre features. | ESLint detecta fallos comunes, no de lógica.                               |
+| `test:coverage` | Vitest con cobertura.                          | No cubre la interfaz ni WebRTC. Falla si baja la cobertura de lo delicado. |
+| `build`         | Compila el cliente con Vite.                   | Detecta imports rotos, no comportamiento.                                  |
+| `build:server`  | Compila el servidor.                           | Igual que el anterior.                                                     |
 
 ## Con dos navegadores (cuando afecta a la interfaz o a la conexión)
 
@@ -29,7 +29,7 @@ Estado de cada paso y qué comprueba realmente:
 3. Revisar la consola del navegador: no debe haber errores de CSP ni de imports.
 4. Comprobar la vista a 360 px de ancho (DevTools, modo móvil).
 
-Las pruebas con navegador headless o con capturas gastan muchos tokens: hacerlas solo cuando el usuario lo pida o en una pasada final.
+Navegar a mano con Chrome y sacar capturas gasta muchos tokens: solo cuando el usuario lo pida, en una pasada final o para la prueba que lleva el PR de un cambio de interfaz. Esto no afecta a `pnpm test:e2e`.
 
 ## Antes del commit
 

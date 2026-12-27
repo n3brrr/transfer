@@ -14,4 +14,4 @@ Trampas conocidas:
 - Los nombres reservados de Windows (`CON`, `NUL`, `COM1`…) y los caracteres invisibles o de dirección (RTL override, U+202E) se quitan antes de usar el nombre en `showSaveFilePicker` o `a.download`.
 - El diálogo de guardar crea el archivo vacío. Si ya existía con contenido, no se borra nunca: cancelar deja el original intacto.
 - Las miniaturas: `MAX_MINIATURA` (12.000 caracteres) es el tope de la data URL. Lo que pase de ahí se descarta, sin error.
-- `formatos.ts` es la lista única de formatos de texto. Si se añade uno, añadirlo también en `validar-entrada.ts` y en el desplegable de Texto.
+- `formatos.ts` es la lista única de formatos de texto. La validación y el desplegable de Texto la leen de ahí: un formato nuevo solo se añade en ese archivo.
