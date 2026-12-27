@@ -15,8 +15,9 @@ Aplicación web personal para enviar archivos y textos entre dos dispositivos em
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?logo=tailwindcss&logoColor=white)
 ![WebRTC](https://img.shields.io/badge/WebRTC-DataChannel-333333)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![Licencia](https://img.shields.io/badge/Licencia-MIT-blue)
 
-[English](README.md) · [Cómo arrancarlo en casa](docs/arranque.md) · [Seguridad](docs/seguridad.md) · [Plan de implementación](docs/plan.md)
+[English](README.md) · [Cómo arrancarlo en casa](docs/arranque.md) · [Seguridad](docs/seguridad.md) · [Estrategia de tests](docs/estrategia-tests.md)
 
 </div>
 
@@ -31,8 +32,11 @@ Aplicación web personal para enviar archivos y textos entre dos dispositivos em
 - [Puesta en marcha en desarrollo](#puesta-en-marcha-en-desarrollo)
 - [Despliegue en casa](#despliegue-en-casa)
 - [Scripts](#scripts)
+- [Calidad y tests](#calidad-y-tests)
 - [Seguridad](#seguridad)
 - [Estructura del proyecto](#estructura-del-proyecto)
+- [Documentación](#documentación)
+- [Contribuir](#contribuir)
 - [Autor](#autor)
 - [Licencia](#licencia)
 
@@ -56,15 +60,16 @@ Transferir es una web pensada para uso personal: creas una sala en un dispositiv
 
 ## Funcionalidades
 
-| Área               | Qué ofrece                                                                                                                              |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **Salas**          | Código de 8 caracteres (`XXXX-XXXX`) que caduca a los 5 minutos si nadie se une. Sala de dos dispositivos como máximo.                  |
-| **Emparejamiento** | Enlace o código QR para unirse. Quien crea la sala debe aceptar al otro dispositivo.                                                    |
-| **Archivos**       | Envío en bloques de 64 KB con control de flujo, miniaturas de imágenes, velocidad y tiempo restante, y descarga de todos a una carpeta. |
-| **Textos**         | Envío de textos de hasta 1 MB, con resaltado de sintaxis cuando el contenido es código, y botón para vaciar los propios.                |
-| **Reconexión**     | Si un dispositivo se cae, la sala le espera 2 minutos para volver con el mismo identificador.                                           |
-| **Avisos**         | Confirmación antes de salir con transferencias en curso y aviso en el título de la pestaña cuando llega algo con la pestaña oculta.     |
-| **Nombre**         | Cada dispositivo puede tener un nombre editable visible para el otro.                                                                   |
+| Área               | Qué ofrece                                                                                                                                |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **Salas**          | Código de 8 caracteres (`XXXX-XXXX`) que caduca a los 5 minutos si nadie se une. Sala de dos dispositivos como máximo.                    |
+| **Emparejamiento** | Enlace o código QR para unirse. Quien crea la sala debe aceptar al otro dispositivo.                                                      |
+| **Archivos**       | Envío en bloques de 64 KB con control de flujo, miniaturas de imágenes, velocidad y tiempo restante, y descarga de todos a una carpeta.   |
+| **Textos**         | Envío de textos de hasta 1 MB, con resaltado de sintaxis cuando el contenido es código, y botón para vaciar los propios.                  |
+| **Reconexión**     | Si un dispositivo se cae, la sala le espera 2 minutos para volver con el mismo identificador.                                             |
+| **Avisos**         | Confirmación antes de salir con transferencias en curso y aviso en el título de la pestaña cuando llega algo con la pestaña oculta.       |
+| **Nombre**         | Cada dispositivo puede tener un nombre editable visible para el otro.                                                                     |
+| **Respaldo**       | Los navegadores sin diálogo de guardado guardan antes el archivo en memoria; los grandes muestran un aviso y los muy grandes se rechazan. |
 
 ## Arquitectura
 
@@ -123,7 +128,7 @@ Un solo contenedor que arrancas cuando lo necesitas y que desaparece al pararlo.
 docker compose -f docker-compose.local.yml up --build
 ```
 
-Abre `http://IP-DE-TU-PC:8080` en el PC y en el móvil, conectados a la misma Wi-Fi (la primera vez hay que permitir el puerto 8080 en el firewall de Windows, en la red Privada). Para pararlo, `Ctrl+C`. Sin HTTPS, en el móvil no están el botón Pegar ni el aviso de pantalla encendida; el resto funciona igual y los datos van cifrados por WebRTC.
+Abre `http://IP-DE-TU-PC:8080` en el PC y en el móvil, conectados a la misma Wi-Fi (la primera vez hay que permitir el puerto 8080 en el firewall de Windows, en la red Privada). Para pararlo, `Ctrl+C`. Sin HTTPS, los otros dispositivos pierden el botón Pegar y la pantalla siempre encendida, y los archivos recibidos pasan primero por la memoria (1,5 GB como máximo por archivo); el resto funciona igual y los datos van cifrados por WebRTC.
 
 ### Con dominio y HTTPS
 
@@ -155,6 +160,10 @@ Detrás de Caddy, con un dominio de [DuckDNS](https://www.duckdns.org/) y acceso
 | `pnpm format:check` | Comprueba el formato sin cambiar archivos.                                                      |
 | `pnpm verify`       | Tipos, lint, tests con cobertura y builds. Ejecutar antes de cada commit.                       |
 
+## Calidad y tests
+
+Los tests van donde un fallo haría daño sin que nadie lo notara: salas y caducidad, límites de intentos, validación de lo que envía el otro dispositivo, troceado y control de flujo. La interfaz y WebRTC se prueban con flujos completos entre dos navegadores, no con simulaciones. [`docs/estrategia-tests.md`](docs/estrategia-tests.md) explica qué se prueba, qué no y por qué.
+
 ## Seguridad
 
 - **Datos fuera del servidor:** archivos y textos viajan por WebRTC; el servidor solo ve el saludo de conexión y no escribe nada en disco (`read_only` en Docker).
@@ -181,11 +190,26 @@ transferir/
 ├── shared/                # protocolo/ y token/ (cliente y servidor)
 ├── tests/                 # Vitest, y e2e/ con Playwright
 ├── docker/                # Dockerfiles y Caddyfile
-├── docs/                  # Plan, guía de arranque y seguridad
+├── docs/                  # Guías, arquitectura y plan
 ├── docker-compose.yml        # App + Caddy con DuckDNS (HTTPS)
 ├── docker-compose.local.yml  # Modo rápido: un contenedor, solo LAN, bajo demanda
 └── .env.example              # Variables necesarias (sin valores)
 ```
+
+## Documentación
+
+- [`docs/arranque.md`](docs/arranque.md): instalarlo y arrancarlo en casa.
+- [`docs/architecture.md`](docs/architecture.md): decisiones y su porqué.
+- [`docs/estrategia-tests.md`](docs/estrategia-tests.md): qué se prueba, qué no y por qué.
+- [`docs/seguridad.md`](docs/seguridad.md): análisis de seguridad y riesgos aceptados.
+- [`docs/feature-map.md`](docs/feature-map.md): features, carpetas y dependencias permitidas.
+
+## Contribuir
+
+1. Crea la rama desde `main` y abre un pull request hacia ella. `main` solo recibe pull requests revisados.
+2. Un solo propósito por cambio, y un test si corrige un fallo.
+3. Ejecuta `pnpm verify`, y `pnpm test:e2e` si toca la interfaz o la conexión.
+4. Usa [Conventional Commits](https://www.conventionalcommits.org/), escritos en español.
 
 ## Autor
 

@@ -22,7 +22,7 @@ Es lo más simple si solo la usas dentro de casa: un solo contenedor que arranca
 5. Abre `http://192.168.1.35:8080` (con tu IP) en el PC y en el móvil, **conectados a la misma Wi-Fi**.
 6. Para parar: `Ctrl+C` en esa ventana. Se borra el contenedor y todo lo de la sesión.
 
-Qué cambia sin HTTPS: en el móvil no están el botón **Pegar** ni el aviso de pantalla encendida; copiar, enviar archivos y textos funcionan igual. Los archivos y textos van cifrados de un dispositivo a otro por WebRTC aunque la página use HTTP.
+Qué cambia sin HTTPS: el botón **Pegar** no aparece, la pantalla del móvil puede apagarse durante una transferencia y los archivos recibidos pasan primero por la memoria (1,5 GB como máximo por archivo). Copiar y enviar archivos y textos funcionan igual. En el propio PC, abriendo `http://localhost:8080`, no hay ninguna de estas limitaciones. Los archivos y textos van cifrados de un dispositivo a otro por WebRTC aunque la página use HTTP.
 
 Para publicar el puerto solo en la IP de tu PC, define antes `$env:BIND_IP="192.168.1.35"`. No lo abras en el router ni uses DMZ o UPnP: es solo para tu red. Para HTTPS o el dominio de DuckDNS, sigue con la PARTE 1.
 
@@ -203,7 +203,7 @@ El certificado se renueva solo.
 
 ## Probarlo sin Docker (solo para desarrollo)
 
-Necesitas Node 24 y pnpm: `npm install -g pnpm@12.31.0`.
+Necesitas Node 24 y pnpm, en la versión que indica `packageManager` en `package.json`: `npm install -g pnpm@VERSION`.
 
 ```
 pnpm install
@@ -211,7 +211,7 @@ pnpm build
 pnpm start
 ```
 
-Abre `http://localhost:8080` en dos pestañas. Sin HTTPS, desde otros dispositivos se pierde la escritura directa a disco.
+Abre `http://localhost:8080` en dos pestañas. Desde otros dispositivos, sin HTTPS, valen las limitaciones del modo rápido.
 
 Para ir cambiando código, dos terminales:
 

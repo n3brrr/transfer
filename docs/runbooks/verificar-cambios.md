@@ -10,13 +10,13 @@ Ejecuta, en este orden: `typecheck` (tipos), `lint` (Prettier, ESLint y chequeo 
 
 Estado de cada paso y qué comprueba realmente:
 
-| Paso           | Qué comprueba                                  | Límite                                                                     |
-| -------------- | ---------------------------------------------- | -------------------------------------------------------------------------- |
-| `typecheck`    | Tipos de todo el proyecto.                     | No detecta fallos en tiempo de ejecución.                                  |
-| `lint`         | Formato, ESLint y dependencias entre features. | ESLint detecta fallos comunes, no de lógica.                               |
-| `test`         | Vitest.                                        | No cubre la interfaz ni WebRTC. Falla si baja la cobertura de lo delicado. |
-| `build`        | Compila el cliente con Vite.                   | Detecta imports rotos, no comportamiento.                                  |
-| `build:server` | Compila el servidor.                           | Igual que el anterior.                                                     |
+| Paso            | Qué comprueba                                  | Límite                                                                     |
+| --------------- | ---------------------------------------------- | -------------------------------------------------------------------------- |
+| `typecheck`     | Tipos de todo el proyecto.                     | No detecta fallos en tiempo de ejecución.                                  |
+| `lint`          | Formato, ESLint y dependencias entre features. | ESLint detecta fallos comunes, no de lógica.                               |
+| `test:coverage` | Vitest con cobertura.                          | No cubre la interfaz ni WebRTC. Falla si baja la cobertura de lo delicado. |
+| `build`         | Compila el cliente con Vite.                   | Detecta imports rotos, no comportamiento.                                  |
+| `build:server`  | Compila el servidor.                           | Igual que el anterior.                                                     |
 
 ## Con dos navegadores (cuando afecta a la interfaz o a la conexión)
 

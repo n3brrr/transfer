@@ -32,112 +32,78 @@
 
 1. Token escrito en minúsculas, con espacios o con guion → debe funcionar igual (test en Tarea 2.1).
 2. Archivo de 0 bytes → se envía y se recibe vacío, sin colgarse (test en Tarea 3.2).
-3. Conexión cortada a mitad de una descarga → se avisa y se descarta el archivo parcial (paso manual en Tarea 3.3).
+3. Conexión cortada a mitad de una descarga → se reanuda si el otro dispositivo vuelve en 2 min; si no, se avisa y se descarta el archivo parcial (`tests/e2e/`).
 4. Recargar la página dentro de los 2 min → vuelve a la misma sala (test en Tarea 2.1).
 5. Dos archivos con el mismo nombre → se distinguen por `id` y no se pisan (paso manual en Tarea 3.4).
 
 ## Estructura de archivos
 
-```
-transferir/
-  CLAUDE.md, AGENTS.md    reglas (ya existen)
-  docs/plan.md            este plan
-  .gitignore, .gitattributes
-  package.json            scripts y dependencias (uno solo para todo)
-  pnpm-lock.yaml          lo genera pnpm
-  tsconfig.json
-  vitest.config.ts
-  shared/
-    protocolo/protocol.ts tipos de mensajes (servidor y entre dispositivos)
-    token/token.ts        generar y normalizar tokens
-  server/
-    index.ts              HTTP (sirve client/dist) + WebSocket
-    sala/salas.ts         salas en memoria: crear, unirse, salir, caducar
-    sala/limite-intentos.ts  límite de intentos por IP
-  client/
-    index.html
-    vite.config.ts
-    src/
-      app/main.tsx, App.tsx arranque y navegación entre pantallas
-      app/estilos-globales.css  Tailwind + colores
-      app/CabeceraPestanas.tsx  pestañas + estado de conexión
-      app/use-aviso-titulo.ts
-      sala/senalizacion.ts      cliente WebSocket
-      sala/conexion-webrtc.ts   conexión WebRTC y canal de datos
-      sala/use-sala.ts          lista compartida (archivos y textos)
-      sala/PantallaInicio.tsx, PantallaSalaCreada.tsx, QrCodigo.tsx
-      archivos/PantallaArchivos.tsx
-      texto/PantallaTexto.tsx
-      transferencia/trocear-y-recomponer.ts  trocear y recomponer archivos
-      transferencia/transferencia.ts         enviar / recibir por el canal
-  tests/
-    rooms.test.ts
-    chunker.test.ts
-  docker/
-    Dockerfile, Dockerfile.caddy, Caddyfile
-  docker-compose.yml
-  .env.example
-  .env                    local, nunca en git (Tarea 5.2)
-  tmp/                    temporal, ignorado por git
-```
+La estructura actual, por features, está en `docs/feature-map.md`.
 
 ## Mapa de archivos
 
 Cada archivo del proyecto, la tarea que lo crea y las que lo modifican. Si un archivo no está aquí, no se crea sin preguntar. `docs/plan.md` lo modifican todas las tareas (casillas).
 
-| Archivo                                            | Lo crea                                                                               | Lo modifican            |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------- |
-| `.gitignore`                                       | 0.1                                                                                   | —                       |
-| `.gitattributes`                                   | 0.1                                                                                   | —                       |
-| `package.json`                                     | 0.1                                                                                   | —                       |
-| `pnpm-lock.yaml`                                   | 0.1 (pnpm)                                                                            | —                       |
-| `tsconfig.json`                                    | 0.1                                                                                   | —                       |
-| `vitest.config.ts`                                 | 0.1                                                                                   | —                       |
-| `client/index.html`                                | 0.1                                                                                   | —                       |
-| `client/vite.config.ts`                            | 0.1                                                                                   | —                       |
-| `client/src/app/main.tsx`                          | 0.1                                                                                   | —                       |
-| `client/src/app/App.tsx`                           | 0.1                                                                                   | 1.2, 2.4, 3.1, 3.4, 4.1 |
-| `client/src/app/estilos-globales.css`              | 0.1                                                                                   | —                       |
-| `shared/protocolo/protocol.ts`                     | 0.2                                                                                   | —                       |
-| `server/index.ts`                                  | 0.3                                                                                   | 2.2                     |
-| `shared/token/token.ts`                            | 1.1                                                                                   | —                       |
-| `client/src/sala/PantallaInicio.tsx`               | 1.2                                                                                   | 2.4                     |
-| `server/sala/salas.ts`                             | 2.1                                                                                   | —                       |
-| `server/sala/limite-intentos.ts`                   | 2.1                                                                                   | —                       |
-| `tests/rooms.test.ts`                              | 2.1                                                                                   | —                       |
-| `client/src/sala/senalizacion.ts`                  | 2.2                                                                                   | —                       |
-| `client/src/sala/conexion-webrtc.ts`               | 2.3                                                                                   | —                       |
-| `client/src/sala/PantallaSalaCreada.tsx`           | 2.4                                                                                   | —                       |
-| `client/src/app/CabeceraPestanas.tsx`              | 3.1                                                                                   | —                       |
-| `client/src/sala/use-sala.ts`                      | 3.1                                                                                   | 3.3                     |
-| `client/src/transferencia/trocear-y-recomponer.ts` | 3.2                                                                                   | —                       |
-| `tests/chunker.test.ts`                            | 3.2                                                                                   | —                       |
-| `client/src/transferencia/transferencia.ts`        | 3.3                                                                                   | —                       |
-| `client/src/archivos/PantallaArchivos.tsx`         | 3.4                                                                                   | —                       |
-| `client/src/texto/PantallaTexto.tsx`               | 4.1                                                                                   | —                       |
-| `docker/Dockerfile`                                | 5.1                                                                                   | —                       |
-| `docker/Dockerfile.caddy`                          | 5.1                                                                                   | —                       |
-| `docker/Caddyfile`                                 | 5.1                                                                                   | —                       |
-| `docker-compose.yml`                               | 5.1                                                                                   | —                       |
-| `.env.example`                                     | 5.1                                                                                   | —                       |
-| `.env` (local, no git)                             | 5.2                                                                                   | —                       |
-| `docs/arranque.md`                                 | — (guía de puesta en marcha)                                                          | —                       |
-| `docs/seguridad.md`                                | — (análisis de seguridad)                                                             | —                       |
-| `client/src/transferencia/validar-entrada.ts`      | — (segunda ronda)                                                                     | —                       |
-| `client/src/transferencia/formatos.ts`             | — (formatos de texto)                                                                 | —                       |
-| `client/public/favicon.svg`                        | — (segunda ronda)                                                                     | —                       |
-| `docker-compose.local.yml`                         | — (cuarta ronda: modo rápido local)                                                   | —                       |
-| `client/src/texto/resaltado-sintaxis.ts`           | — (cuarta ronda: highlight.js y detección de formato; solo lo carga la pestaña Texto) | —                       |
-| `client/src/transferencia/miniatura.ts`            | — (cuarta ronda: miniaturas JPEG de las imágenes)                                     | —                       |
-| `client/src/sala/qr-generador.ts`                  | — (cuarta ronda: generador de códigos QR sin dependencias)                            | —                       |
-| `client/src/sala/mensajes.ts`                      | — (cuarta ronda: validación de los mensajes del canal (`parseMsg`))                   | —                       |
-| `client/src/sala/nombre-dispositivo.ts`            | — (cuarta ronda: nombre del dispositivo en `localStorage`)                            | —                       |
-| `client/src/portapapeles/portapapeles.ts`          | — (cuarta ronda: copiar al portapapeles)                                              | —                       |
-| `client/src/sala/QrCodigo.tsx`                     | — (cuarta ronda: QR en SVG)                                                           | —                       |
-| `client/src/app/use-aviso-titulo.ts`               | — (cuarta ronda: contador de novedades en el título de la pestaña)                    | —                       |
-| `dist-server/` (no git)                            | `pnpm build:server`                                                                   | —                       |
-| `pnpm-workspace.yaml`                              | 0.1 (pnpm)                                                                            | —                       |
-| `.dockerignore`                                    | 5.1                                                                                   | —                       |
+| Archivo                                                                                                                                                             | Lo crea                                                                               | Lo modifican            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------- |
+| `.gitignore`                                                                                                                                                        | 0.1                                                                                   | —                       |
+| `.gitattributes`                                                                                                                                                    | 0.1                                                                                   | —                       |
+| `package.json`                                                                                                                                                      | 0.1                                                                                   | —                       |
+| `pnpm-lock.yaml`                                                                                                                                                    | 0.1 (pnpm)                                                                            | —                       |
+| `tsconfig.json`                                                                                                                                                     | 0.1                                                                                   | —                       |
+| `vitest.config.ts`                                                                                                                                                  | 0.1                                                                                   | —                       |
+| `client/index.html`                                                                                                                                                 | 0.1                                                                                   | —                       |
+| `client/vite.config.ts`                                                                                                                                             | 0.1                                                                                   | —                       |
+| `client/src/app/main.tsx`                                                                                                                                           | 0.1                                                                                   | —                       |
+| `client/src/app/App.tsx`                                                                                                                                            | 0.1                                                                                   | 1.2, 2.4, 3.1, 3.4, 4.1 |
+| `client/src/app/estilos-globales.css`                                                                                                                               | 0.1                                                                                   | —                       |
+| `shared/protocolo/protocol.ts`                                                                                                                                      | 0.2                                                                                   | —                       |
+| `server/index.ts`                                                                                                                                                   | 0.3                                                                                   | 2.2                     |
+| `shared/token/token.ts`                                                                                                                                             | 1.1                                                                                   | —                       |
+| `client/src/sala/PantallaInicio.tsx`                                                                                                                                | 1.2                                                                                   | 2.4                     |
+| `server/sala/salas.ts`                                                                                                                                              | 2.1                                                                                   | —                       |
+| `server/sala/limite-intentos.ts`                                                                                                                                    | 2.1                                                                                   | —                       |
+| `tests/rooms.test.ts`                                                                                                                                               | 2.1                                                                                   | —                       |
+| `client/src/sala/senalizacion.ts`                                                                                                                                   | 2.2                                                                                   | —                       |
+| `client/src/sala/conexion-webrtc.ts`                                                                                                                                | 2.3                                                                                   | —                       |
+| `client/src/sala/PantallaSalaCreada.tsx`                                                                                                                            | 2.4                                                                                   | —                       |
+| `client/src/app/CabeceraPestanas.tsx`                                                                                                                               | 3.1                                                                                   | —                       |
+| `client/src/sala/use-sala.ts`                                                                                                                                       | 3.1                                                                                   | 3.3                     |
+| `client/src/transferencia/trocear-y-recomponer.ts`                                                                                                                  | 3.2                                                                                   | —                       |
+| `tests/chunker.test.ts`                                                                                                                                             | 3.2                                                                                   | —                       |
+| `client/src/transferencia/transferencia.ts`                                                                                                                         | 3.3                                                                                   | —                       |
+| `client/src/archivos/PantallaArchivos.tsx`                                                                                                                          | 3.4                                                                                   | —                       |
+| `client/src/texto/PantallaTexto.tsx`                                                                                                                                | 4.1                                                                                   | —                       |
+| `docker/Dockerfile`                                                                                                                                                 | 5.1                                                                                   | —                       |
+| `docker/Dockerfile.caddy`                                                                                                                                           | 5.1                                                                                   | —                       |
+| `docker/Caddyfile`                                                                                                                                                  | 5.1                                                                                   | —                       |
+| `docker-compose.yml`                                                                                                                                                | 5.1                                                                                   | —                       |
+| `.env.example`                                                                                                                                                      | 5.1                                                                                   | —                       |
+| `.env` (local, no git)                                                                                                                                              | 5.2                                                                                   | —                       |
+| `docs/arranque.md`                                                                                                                                                  | — (guía de puesta en marcha)                                                          | —                       |
+| `docs/seguridad.md`                                                                                                                                                 | — (análisis de seguridad)                                                             | —                       |
+| `client/src/transferencia/validar-entrada.ts`                                                                                                                       | — (segunda ronda)                                                                     | —                       |
+| `client/src/transferencia/formatos.ts`                                                                                                                              | — (formatos de texto)                                                                 | —                       |
+| `client/public/favicon.svg`                                                                                                                                         | — (segunda ronda)                                                                     | —                       |
+| `docker-compose.local.yml`                                                                                                                                          | — (cuarta ronda: modo rápido local)                                                   | —                       |
+| `client/src/texto/resaltado-sintaxis.ts`                                                                                                                            | — (cuarta ronda: highlight.js y detección de formato; solo lo carga la pestaña Texto) | —                       |
+| `client/src/transferencia/miniatura.ts`                                                                                                                             | — (cuarta ronda: miniaturas JPEG de las imágenes)                                     | —                       |
+| `client/src/sala/qr-generador.ts`                                                                                                                                   | — (cuarta ronda: generador de códigos QR sin dependencias)                            | —                       |
+| `client/src/sala/mensajes.ts`                                                                                                                                       | — (cuarta ronda: validación de los mensajes del canal (`parseMsg`))                   | —                       |
+| `client/src/sala/nombre-dispositivo.ts`                                                                                                                             | — (cuarta ronda: nombre del dispositivo en `localStorage`)                            | —                       |
+| `client/src/portapapeles/portapapeles.ts`                                                                                                                           | — (cuarta ronda: copiar al portapapeles)                                              | —                       |
+| `client/src/sala/QrCodigo.tsx`                                                                                                                                      | — (cuarta ronda: QR en SVG)                                                           | —                       |
+| `client/src/app/use-aviso-titulo.ts`                                                                                                                                | — (cuarta ronda: contador de novedades en el título de la pestaña)                    | —                       |
+| `dist-server/` (no git)                                                                                                                                             | `pnpm build:server`                                                                   | —                       |
+| `pnpm-workspace.yaml`                                                                                                                                               | 0.1 (pnpm)                                                                            | —                       |
+| `.dockerignore`                                                                                                                                                     | 5.1                                                                                   | —                       |
+| `client/src/app/SalaAbierta.tsx`                                                                                                                                    | — (división de `App.tsx`)                                                             | —                       |
+| `client/src/sala/`: `use-conexion.ts`, `peticion-servidor.ts`, `lista-compartida.ts`, `descargas.ts`, `envios.ts`, `progreso.ts`, `latido.ts`, `pedir-descargas.ts` | — (división de `use-sala.ts`)                                                         | —                       |
+| `client/src/archivos/`: `FilaArchivo.tsx`, `IconoArchivo.tsx`, `estilos-archivos.ts`, `soltar-y-pegar.ts`, `use-completados.ts`                                     | — (división de `PantallaArchivos.tsx`)                                                | —                       |
+| `client/src/texto/`: `Fragmento.tsx`, `estilos-texto.ts`, `use-editor-texto.ts`                                                                                     | — (división de `PantallaTexto.tsx`)                                                   | —                       |
+| Resto de `tests/*.test.ts`                                                                                                                                          | — (lista y motivos en `docs/estrategia-tests.md`)                                     | —                       |
+| `tests/e2e/`, `playwright.config.ts`                                                                                                                                | — (e2e con dos navegadores)                                                           | —                       |
+| `eslint.config.js`, `scripts/check-arquitectura.mjs`                                                                                                                | — (`pnpm lint`)                                                                       | —                       |
 
 ---
 
@@ -474,6 +440,7 @@ function receiver(
 
 ## Cambios respecto al plan (decididos durante la construcción)
 
+- Git (27-12-2026): `dev` deja de usarse. Cada cambio va en su rama, creada desde `main`, y vuelve por PR. Las menciones a `dev` de más abajo y de la Tarea 0.1 son históricas.
 - Archivos divididos después del plan: `use-sala.ts` y `App.tsx` reparten su lógica en `client/src/sala/` (lista en `client/src/sala/CLAUDE.md`); las pantallas `PantallaArchivos.tsx` y `PantallaTexto.tsx`, en su misma carpeta.
 - Tests: escritos en `tests/` después del código, no antes como decía el plan. Hay más archivos de los previstos; la lista y los motivos están en `docs/estrategia-tests.md`. El límite de intentos es de 20 por minuto, no de 5. Git ya está en uso: rama `dev`, commits por grupos de archivos y push tras verificar cada bloque.
 - `pnpm-workspace.yaml` (con `allowBuilds: esbuild`): pnpm lo exige para que esbuild pueda instalarse.

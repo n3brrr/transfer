@@ -54,6 +54,8 @@ You create a room on one device, type its code on the other, and both can send f
 | **Text**         | Up to 1 MB per text, with syntax highlighting when the content is code.                                                   |
 | **Reconnection** | If a device drops out, the room waits 2 minutes and interrupted downloads continue where they stopped.                    |
 | **Fallback**     | Browsers without a save dialog keep the file in memory first; large files show a warning and very large ones are refused. |
+| **Notices**      | Asks before leaving with transfers in progress, and counts new items in the tab title while it is hidden.                 |
+| **Device name**  | Each device can have an editable name that the other one sees.                                                            |
 
 ## Architecture
 
@@ -134,7 +136,7 @@ It runs on a home PC with Docker, in one of two ways. [`docs/arranque.md`](docs/
 docker compose -f docker-compose.local.yml up --build   # http://YOUR-PC-IP:8080
 ```
 
-Without HTTPS, phones lose the Paste button and the keep-screen-on feature. Everything else works the same.
+Without HTTPS, other devices lose the Paste button and the keep-screen-on feature, and received files go through memory first (1.5 GB per file at most). Everything else works the same.
 
 **With a domain and HTTPS**, behind Caddy and [DuckDNS](https://www.duckdns.org/). Copy `.env.example` to `.env`, fill in `DOMAIN`, `DUCKDNS_TOKEN` and `BIND_IP`, then:
 

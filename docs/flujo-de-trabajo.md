@@ -64,7 +64,7 @@ Aplican siempre, sea Claude u otro modelo.
 - Gestor de paquetes: **pnpm**. Nunca `npm` ni `yarn`.
 - Herramientas puntuales: `pnpm dlx` o `pnpm exec` (si no queda otra, `npx`).
 - Desarrollo: `pnpm dev:server` (puerto 8080) y `pnpm dev:client` (Vite, proxy de `/ws` al servidor). `pnpm start` sirve `client/dist` tras `pnpm build`.
-- `pnpm verify` (tipos, formato, ESLint, arquitectura, tests y builds) · `pnpm test` · `pnpm lint` · `pnpm typecheck` · `pnpm build` · `pnpm build:server` · `pnpm start`.
+- `pnpm verify` (tipos, formato, ESLint, arquitectura, tests y builds) · `pnpm test` · `pnpm test:e2e` (dos navegadores; fuera de `verify`) · `pnpm lint` · `pnpm typecheck` · `pnpm build` · `pnpm build:server` · `pnpm start`.
 - Formato: Prettier (`.prettierrc.json`). `pnpm format` formatea. Formatear antes de cada commit.
 
 ## Git
