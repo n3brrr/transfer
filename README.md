@@ -139,18 +139,19 @@ Detrás de Caddy, con un dominio de [DuckDNS](https://www.duckdns.org/) y acceso
 
 ## Scripts
 
-| Comando             | Descripción                                                                  |
-| ------------------- | ---------------------------------------------------------------------------- |
-| `pnpm dev:server`   | Servidor en desarrollo con recarga automática (`tsx watch`), puerto 8080.    |
-| `pnpm dev:client`   | Servidor de desarrollo de Vite con proxy de `/ws` al servidor.               |
-| `pnpm build`        | Compila la web en `client/dist`.                                             |
-| `pnpm build:server` | Compila el servidor en `dist-server/` (usado por Docker).                    |
-| `pnpm start`        | Ejecuta el servidor sirviendo `client/dist` (tras `pnpm build`).             |
-| `pnpm test`         | Tests con Vitest. `pnpm test:coverage` mide además la cobertura.             |
-| `pnpm typecheck`    | Comprueba los tipos de todo el proyecto.                                     |
-| `pnpm lint`         | Formato (Prettier), fallos comunes (ESLint) y reglas de arquitectura.        |
-| `pnpm format`       | Aplica el formato con Prettier.                                              |
-| `pnpm verify`       | Tipos, formato, arquitectura, tests y builds. Ejecutar antes de cada commit. |
+| Comando             | Descripción                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------- |
+| `pnpm dev:server`   | Servidor en desarrollo con recarga automática (`tsx watch`), puerto 8080.                       |
+| `pnpm dev:client`   | Servidor de desarrollo de Vite con proxy de `/ws` al servidor.                                  |
+| `pnpm build`        | Compila la web en `client/dist`.                                                                |
+| `pnpm build:server` | Compila el servidor en `dist-server/` (usado por Docker).                                       |
+| `pnpm start`        | Ejecuta el servidor sirviendo `client/dist` (tras `pnpm build`).                                |
+| `pnpm test`         | Tests con Vitest. `pnpm test:coverage` mide además la cobertura.                                |
+| `pnpm test:e2e`     | Dos navegadores conectados por WebRTC. La primera vez: `pnpm exec playwright install chromium`. |
+| `pnpm typecheck`    | Comprueba los tipos de todo el proyecto.                                                        |
+| `pnpm lint`         | Formato (Prettier), fallos comunes (ESLint) y reglas de arquitectura.                           |
+| `pnpm format`       | Aplica el formato con Prettier.                                                                 |
+| `pnpm verify`       | Tipos, formato, arquitectura, tests y builds. Ejecutar antes de cada commit.                    |
 
 ## Seguridad
 

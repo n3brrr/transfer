@@ -18,7 +18,11 @@ Estado de cada paso y qué comprueba realmente:
 | `build`        | Compila el cliente con Vite.                   | Detecta imports rotos, no comportamiento.                                  |
 | `build:server` | Compila el servidor.                           | Igual que el anterior.                                                     |
 
-## Verificación manual (cuando afecta a la interfaz o a la conexión)
+## Con dos navegadores (cuando afecta a la interfaz o a la conexión)
+
+`pnpm test:e2e` prueba los flujos principales con dos navegadores de verdad. Qué cubre: `docs/estrategia-tests.md`.
+
+## Verificación manual (lo que el e2e no cubre)
 
 1. `pnpm dev:server` y `pnpm dev:client`, o `pnpm build && pnpm start` para probar lo que se va a desplegar.
 2. Probar con dos dispositivos o dos ventanas: crear sala, unirse, enviar un archivo y un texto, descargar.
