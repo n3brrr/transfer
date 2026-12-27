@@ -144,8 +144,15 @@ test('texts are shared, edited and removed', async ({ pc, movil }) => {
   await expect(movil.getByText('Aún no hay textos.')).toBeVisible()
 })
 
-test('a rejected device does not enter', async ({ pc, movil }) => {
+test('a device that gives up or is rejected does not enter', async ({
+  pc,
+  movil,
+}) => {
   await pedirUnirse(pc, movil)
+  await movil.getByRole('button', { name: 'Cancelar' }).click()
+  await expect(pc.getByText('Un dispositivo quiere unirse')).toHaveCount(0)
+
+  await movil.getByRole('button', { name: 'Unirme' }).click()
   await pc.getByRole('button', { name: 'Rechazar' }).click()
   await expect(
     movil.getByText('El otro dispositivo rechazó la conexión'),
