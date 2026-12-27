@@ -12,7 +12,7 @@
 
 **Diseño:** acordado en conversación (no hay spec escrita). Lo esencial está en "Reglas generales".
 
-**Antes de cada tarea:** leer `CLAUDE.md` (o `AGENTS.md`, son iguales). Todas las rutas de este plan son relativas a la carpeta del proyecto.
+**Antes de cada tarea:** leer `AGENTS.md` (`CLAUDE.md` solo lo importa). Todas las rutas de este plan son relativas a la carpeta del proyecto.
 
 ## Reglas generales
 

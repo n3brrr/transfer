@@ -1,6 +1,6 @@
 # Flujo de trabajo
 
-Reglas para cualquier agente o persona que cambie el proyecto. Las reglas imprescindibles resumidas están en `CLAUDE.md`; aquí va el detalle.
+Reglas para cualquier agente o persona que cambie el proyecto. Las reglas imprescindibles resumidas están en `AGENTS.md` (`CLAUDE.md` solo lo importa); aquí va el detalle.
 
 ## Cómo se hace
 
@@ -18,7 +18,7 @@ Aplican siempre, sea Claude u otro modelo.
 
 **Antes de empezar una tarea**
 
-1. Leer `CLAUDE.md` y este archivo.
+1. Leer `AGENTS.md` y este archivo.
 2. Leer en `docs/plan.md` la tarea completa: su lista **Archivos**, su bloque **Consume/Produce** y todos sus pasos.
 3. Mirar en el "Mapa de archivos" del plan qué tarea creó cada archivo que vas a tocar.
 4. Leer los archivos existentes que la tarea modifica antes de editarlos.
@@ -44,7 +44,7 @@ Aplican siempre, sea Claude u otro modelo.
 
 **Si se cambia una decisión**
 
-- Actualizar `docs/plan.md` (y `CLAUDE.md` y `AGENTS.md` si afecta a las reglas) en el mismo commit, citando qué tarea cambia.
+- Actualizar `docs/plan.md` (y `AGENTS.md` si afecta a las reglas) en el mismo commit, citando qué tarea cambia.
 
 ## Carpeta de trabajo
 
