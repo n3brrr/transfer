@@ -58,6 +58,7 @@ Las reglas completas (flujo por tareas, git, tests, entorno) están en `docs/flu
 
 ## Documentación
 
+- `README.md` (inglés) y `README.es.md` (español): si cambias uno, cambia el otro.
 - `docs/flujo-de-trabajo.md`: reglas completas de trabajo, git y tests.
 - `docs/plan.md`: plan por pantallas, con el mapa de archivos.
 - `docs/architecture.md`: decisiones y restricciones con su porqué.

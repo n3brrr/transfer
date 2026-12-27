@@ -16,7 +16,7 @@ Aplicación web personal para enviar archivos y textos entre dos dispositivos em
 ![WebRTC](https://img.shields.io/badge/WebRTC-DataChannel-333333)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-[Cómo arrancarlo en casa](docs/arranque.md) · [Seguridad](docs/seguridad.md) · [Plan de implementación](docs/plan.md)
+[English](README.md) · [Cómo arrancarlo en casa](docs/arranque.md) · [Seguridad](docs/seguridad.md) · [Plan de implementación](docs/plan.md)
 
 </div>
 
@@ -34,6 +34,7 @@ Aplicación web personal para enviar archivos y textos entre dos dispositivos em
 - [Seguridad](#seguridad)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Autor](#autor)
+- [Licencia](#licencia)
 
 ## Captura
 
@@ -151,7 +152,8 @@ Detrás de Caddy, con un dominio de [DuckDNS](https://www.duckdns.org/) y acceso
 | `pnpm typecheck`    | Comprueba los tipos de todo el proyecto.                                                        |
 | `pnpm lint`         | Formato (Prettier), fallos comunes (ESLint) y reglas de arquitectura.                           |
 | `pnpm format`       | Aplica el formato con Prettier.                                                                 |
-| `pnpm verify`       | Tipos, formato, arquitectura, tests y builds. Ejecutar antes de cada commit.                    |
+| `pnpm format:check` | Comprueba el formato sin cambiar archivos.                                                      |
+| `pnpm verify`       | Tipos, lint, tests con cobertura y builds. Ejecutar antes de cada commit.                       |
 
 ## Seguridad
 
@@ -177,6 +179,7 @@ transferir/
 │       └── portapapeles/  # Copiar al portapapeles
 ├── server/                # index.ts (HTTP/WebSocket) y sala/ (salas y límite de intentos)
 ├── shared/                # protocolo/ y token/ (cliente y servidor)
+├── tests/                 # Vitest, y e2e/ con Playwright
 ├── docker/                # Dockerfiles y Caddyfile
 ├── docs/                  # Plan, guía de arranque y seguridad
 ├── docker-compose.yml        # App + Caddy con DuckDNS (HTTPS)
@@ -187,6 +190,10 @@ transferir/
 ## Autor
 
 Desarrollado por [@n3brrr](https://github.com/n3brrr).
+
+## Licencia
+
+[MIT](LICENSE)
 
 <div align="center">
 
