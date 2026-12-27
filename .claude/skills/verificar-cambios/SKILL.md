@@ -12,6 +12,6 @@ description: Usar antes de dar por terminado un cambio en Transferir o antes de 
 5. Confirmar que `tmp/` está vacía o no existe.
 6. Informar del resultado de cada comando, tal cual. Si algo no se pudo comprobar, decirlo.
 
-No dar por bueno un cambio solo porque `pnpm test` pase: hoy los tests están aplazados y `pnpm test` pasa con cero tests.
+No dar por bueno un cambio solo porque `pnpm test` pase: la interfaz y la conexión no tienen tests unitarios (`docs/estrategia-tests.md`).
 
 Ver también `docs/runbooks/verificar-cambios.md`.

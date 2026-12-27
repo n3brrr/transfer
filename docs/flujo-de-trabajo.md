@@ -8,7 +8,7 @@ Reglas para cualquier agente o persona que cambie el proyecto. Las reglas impres
 - Marcar cada paso `- [x]` en el plan al terminarlo, en el mismo commit.
 - No saltarse tareas ni adelantar la Fase 2.
 - Si algo del plan no funciona o falta una decisión, parar y preguntar. No improvisar cambios de diseño.
-- **Estado actual:** las fases 0 a 5.1 están escritas y probadas; lo que cambió respecto al plan está en su sección "Cambios respecto al plan". Git está activo (rama `dev`, remoto `origin`): se hace commit por grupos de archivos y push tras verificar cada bloque. **Los tests están aplazados** por indicación del usuario: no crear archivos de test hasta que lo pida (entonces aplica la sección Tests).
+- **Estado actual:** las fases 0 a 5.1 están escritas y probadas; lo que cambió respecto al plan está en su sección "Cambios respecto al plan". Git está activo (rama `dev`, remoto `origin`): se hace commit por grupos de archivos y push tras verificar cada bloque.
 - Las pruebas de navegador (Chrome headless, capturas) gastan muchos tokens: hacerlas solo cuando el usuario las pida o en una única pasada final, nunca en cada cambio.
 
 ## Reglas para cualquier agente o modelo
@@ -113,7 +113,7 @@ Tipos: `feat`, `fix`, `test`, `refactor`, `style`, `docs`, `chore`, `build`. Ám
 
 ## Tests
 
-- Pocos y solo de lo importante: salas/token y trocear/recomponer archivos.
+- Pocos y solo de lo importante. Qué se prueba, qué no y por qué: `docs/estrategia-tests.md`.
 - Todos en `tests/`. Nunca junto al código.
 - Si un bug importante aparece, añadir un test que lo cubra.
 
