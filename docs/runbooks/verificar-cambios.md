@@ -29,7 +29,7 @@ Estado de cada paso y qué comprueba realmente:
 3. Revisar la consola del navegador: no debe haber errores de CSP ni de imports.
 4. Comprobar la vista a 360 px de ancho (DevTools, modo móvil).
 
-Las pruebas con navegador headless o con capturas gastan muchos tokens: hacerlas solo cuando el usuario lo pida o en una pasada final.
+Navegar a mano con Chrome y sacar capturas gasta muchos tokens: solo cuando el usuario lo pida, en una pasada final o para la prueba que lleva el PR de un cambio de interfaz. Esto no afecta a `pnpm test:e2e`.
 
 ## Antes del commit
 

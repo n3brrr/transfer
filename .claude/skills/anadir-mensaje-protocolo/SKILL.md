@@ -13,7 +13,7 @@ El contrato vive solo en `shared/protocolo/protocol.ts`. Cualquier mensaje nuevo
    - Entre dispositivos (JSON por el canal): en `PeerMsg`. Los bloques de archivo van en binario, no como `PeerMsg`.
      Usar el mismo nombre de campo `t` que los mensajes existentes.
 2. **Validación al recibir.**
-   - Si llega del otro dispositivo: validar tipos, tamaños, ids y longitudes con las funciones de `client/src/transferencia/validar-entrada.ts` (o añadir una nueva allí). Nunca usar el dato sin validar.
+   - Si llega del otro dispositivo: añadir su caso a `parseMsg` en `client/src/sala/mensajes.ts`. Un mensaje sin caso ahí se descarta. Validar tipos, tamaños, ids y longitudes con las funciones de `client/src/transferencia/validar-entrada.ts` (o añadir una nueva allí). Nunca usar el dato sin validar.
    - Si llega al servidor desde un cliente: validar en `server/index.ts` antes de usarlo.
 3. **Manejo.**
    - En el cliente, el reparto va en `client/src/sala/use-sala.ts` y la lógica en su módulo (`descargas.ts`, `envios.ts`, `lista-compartida.ts`), no en las pantallas.

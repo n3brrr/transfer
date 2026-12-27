@@ -1,6 +1,8 @@
 # Transferir — Plan de implementación
 
-> **Para agentes:** usar superpowers:subagent-driven-development o superpowers:executing-plans. Marcar cada paso `- [ ]` al terminarlo.
+> **Para agentes:** marcar cada paso `- [ ]` al terminarlo.
+>
+> **Estado:** fases 0 a 5.1 escritas y probadas. Solo quedan las tareas 5.2 y 5.3, que son manuales. Las casillas sin marcar de las tareas anteriores son históricas.
 
 **Objetivo:** web app personal para pasar archivos y textos entre 2 dispositivos de la misma red, emparejados con un token.
 
