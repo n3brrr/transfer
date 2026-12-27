@@ -13,6 +13,23 @@ const MAX_PARTS = 80 // un texto de 1 MB son 70 partes
 const MAX_FILE_SIZE = 2 ** 40 // 1 TiB
 const MAX_MSG_CHARS = 100_000 // un mensaje JSON legítimo no llega a 91.000 (15.000 caracteres × 6 de escapado + cabecera)
 
+// Los textos grandes se envían en partes; uno vacío ocupa una
+export function partirTexto(
+  id: string,
+  format: string,
+  content: string,
+): PeerMsg[] {
+  const parts = Math.max(1, Math.ceil(content.length / TEXT_PART))
+  return Array.from({ length: parts }, (_, part) => ({
+    t: 'text-add',
+    id,
+    format,
+    content: content.slice(part * TEXT_PART, (part + 1) * TEXT_PART),
+    part,
+    parts,
+  }))
+}
+
 // Los ids los genera randomId(): 32 hex. Así tampoco pueden ser "__proto__" ni nada raro como clave de objeto.
 const isId = (v: unknown): v is string =>
   typeof v === 'string' && /^[0-9a-f]{32}$/.test(v)
