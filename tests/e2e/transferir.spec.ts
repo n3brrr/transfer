@@ -59,6 +59,40 @@ test('downloads several files one after another', async ({
   await expect.poll(() => recibidos).toEqual(['a.bin', 'b.bin', 'c.bin'])
 })
 
+test('files can be dropped and pasted, but not over the Text tab', async ({
+  pc,
+  movil,
+}) => {
+  await emparejar(pc, movil)
+  const lanzar = (evento: 'drop' | 'paste', nombre: string, tipo: string) =>
+    pc.evaluate(
+      ([evento, nombre, tipo]) => {
+        const datos = new DataTransfer()
+        datos.items.add(new File(['x'], nombre, { type: tipo }))
+        const opciones = { bubbles: true, cancelable: true }
+        document.body.dispatchEvent(
+          evento === 'drop'
+            ? new DragEvent('drop', { ...opciones, dataTransfer: datos })
+            : new ClipboardEvent('paste', {
+                ...opciones,
+                clipboardData: datos,
+              }),
+        )
+      },
+      [evento, nombre, tipo],
+    )
+
+  await lanzar('drop', 'soltado.txt', 'text/plain')
+  await expect(movil.getByText('soltado.txt')).toBeVisible()
+  await lanzar('paste', 'image.png', 'image/png') // así llegan las capturas de pantalla
+  await expect(movil.getByText(/^captura-\d{4}-.*\.png$/)).toBeVisible()
+
+  await pc.getByRole('tab', { name: 'Texto' }).click()
+  await lanzar('paste', 'oculto.txt', 'text/plain')
+  await pc.getByRole('tab', { name: 'Archivos' }).click()
+  await expect(pc.getByRole('listitem')).toHaveCount(2)
+})
+
 test('a cut transfer continues where it stopped', async ({
   pc,
   movil,

@@ -4,9 +4,9 @@
 
 # Transferir
 
-**Pasa archivos y textos entre tus dispositivos, sin subirlos a ningún sitio.**
+**Move files and text between your devices without uploading them anywhere.**
 
-Aplicación web personal para enviar archivos y textos entre dos dispositivos emparejados con un código. Los datos viajan directamente entre ambos por WebRTC; el servidor solo sirve de puente para conectarlos y no guarda nada.
+A personal web app that sends files and text between two devices paired with a code. Data travels directly between them over WebRTC; the server only helps them find each other and stores nothing.
 
 ![Node](https://img.shields.io/badge/Node.js-24-5FA04E?logo=nodedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
@@ -15,85 +15,69 @@ Aplicación web personal para enviar archivos y textos entre dos dispositivos em
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?logo=tailwindcss&logoColor=white)
 ![WebRTC](https://img.shields.io/badge/WebRTC-DataChannel-333333)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
-[Cómo arrancarlo en casa](docs/arranque.md) · [Seguridad](docs/seguridad.md) · [Plan de implementación](docs/plan.md)
+[Español](README.es.md) · [Run it at home](docs/arranque.md) · [Security](docs/seguridad.md) · [Test strategy](docs/estrategia-tests.md)
+
+<img src="docs/capturas/principal.png" alt="Files screen of Transferir" width="320" />
 
 </div>
 
 ---
 
-## Índice
+## Table of contents
 
-- [Captura](#captura)
-- [Descripción](#descripción)
-- [Funcionalidades](#funcionalidades)
-- [Arquitectura](#arquitectura)
-- [Puesta en marcha en desarrollo](#puesta-en-marcha-en-desarrollo)
-- [Despliegue en casa](#despliegue-en-casa)
+- [Description](#description)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Getting started](#getting-started)
 - [Scripts](#scripts)
-- [Seguridad](#seguridad)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Autor](#autor)
+- [Quality and tests](#quality-and-tests)
+- [Security](#security)
+- [Deployment](#deployment)
+- [Project structure](#project-structure)
+- [Documentation](#documentation)
+- [Contributing](#contributing)
+- [License](#license)
 
-## Captura
+## Description
 
-<div align="center">
+You create a room on one device, type its code on the other, and both can send files and text in either direction. There are no accounts, no database and no cloud storage: content goes from browser to browser, encrypted by WebRTC (DTLS), and everything is forgotten when the room closes. The other device needs nothing but a browser. Both devices must be on the same local network, because there is no TURN server to relay traffic between networks. The interface and the documentation under `docs/` are in Spanish.
 
-<img src="docs/capturas/principal.png" alt="Captura de la pantalla de archivos de Transferir" width="320" />
+## Features
 
-</div>
+| Area             | What it offers                                                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Rooms**        | An 8-character code (`XXXX-XXXX`) that expires after 5 minutes if nobody joins. Two devices at most.                      |
+| **Pairing**      | Join by code, link or QR. Whoever created the room must accept the other device.                                          |
+| **Files**        | Sent in 64 KB chunks with flow control, image thumbnails, speed and time left. Download everything into one folder.       |
+| **Text**         | Up to 1 MB per text, with syntax highlighting when the content is code.                                                   |
+| **Reconnection** | If a device drops out, the room waits 2 minutes and interrupted downloads continue where they stopped.                    |
+| **Fallback**     | Browsers without a save dialog keep the file in memory first; large files show a warning and very large ones are refused. |
 
-## Descripción
-
-Transferir es una web pensada para uso personal: creas una sala en un dispositivo, introduces el código en el otro y ya podéis enviaros archivos y textos en ambos sentidos. La sala caduca si nadie se une y se borra todo al cerrarla.
-
-- **Sin nube:** el contenido nunca pasa por el servidor. Va cifrado de extremo a extremo por el canal WebRTC (DTLS).
-- **Sin cuentas:** no hay registro ni base de datos; el emparejamiento se hace con un código de 8 caracteres.
-- **Sin instalación en los otros dispositivos:** basta con abrir la dirección en el navegador.
-- **Pensada para móvil y PC:** la interfaz se adapta desde 360 px.
-- **Solo en tu red:** los dos dispositivos deben estar en la misma red local; no hay servidor TURN, así que no está pensada para conectar desde fuera de casa.
-
-## Funcionalidades
-
-| Área               | Qué ofrece                                                                                                                              |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **Salas**          | Código de 8 caracteres (`XXXX-XXXX`) que caduca a los 5 minutos si nadie se une. Sala de dos dispositivos como máximo.                  |
-| **Emparejamiento** | Enlace o código QR para unirse. Quien crea la sala debe aceptar al otro dispositivo.                                                    |
-| **Archivos**       | Envío en bloques de 64 KB con control de flujo, miniaturas de imágenes, velocidad y tiempo restante, y descarga de todos a una carpeta. |
-| **Textos**         | Envío de textos de hasta 1 MB, con resaltado de sintaxis cuando el contenido es código, y botón para vaciar los propios.                |
-| **Reconexión**     | Si un dispositivo se cae, la sala le espera 2 minutos para volver con el mismo identificador.                                           |
-| **Avisos**         | Confirmación antes de salir con transferencias en curso y aviso en el título de la pestaña cuando llega algo con la pestaña oculta.     |
-| **Nombre**         | Cada dispositivo puede tener un nombre editable visible para el otro.                                                                   |
-
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-  subgraph A["Dispositivo A · navegador"]
-    UA[Interfaz React] --> SA[Sala y canal]
+  subgraph A["Device A · browser"]
+    UA[React UI] --> SA[Room and channel]
   end
-  subgraph B["Dispositivo B · navegador"]
-    UB[Interfaz React] --> SB[Sala y canal]
+  subgraph B["Device B · browser"]
+    UB[React UI] --> SB[Room and channel]
   end
-  SA -->|"WebSocket /ws<br/>solo señalización"| SRV[(Servidor Node<br/>salas en memoria)]
-  SB -->|"WebSocket /ws<br/>solo señalización"| SRV
-  SA <==>|"RTCDataChannel<br/>archivos y textos"| SB
+  SA -->|"WebSocket /ws<br/>signaling only"| SRV[(Node server<br/>rooms in memory)]
+  SB -->|"WebSocket /ws<br/>signaling only"| SRV
+  SA <==>|"RTCDataChannel<br/>files and text"| SB
 ```
 
-- **Señalización:** el servidor solo reenvía el saludo WebRTC (SDP y candidatos ICE) entre los dos dispositivos de una sala. Nunca ve contenido.
-- **Datos:** el `RTCDataChannel` se abre directamente entre los navegadores. Quien se une ofrece la conexión y quien espera responde.
-- **Contrato único:** los mensajes cliente-servidor, dispositivo-dispositivo y las constantes compartidas viven en `shared/`.
-- **Validación:** todo lo que llega por el canal se trata como entrada no fiable: tipos, tamaños, identificadores y nombres de archivo se sanean antes de usarse.
-- **Servidor:** HTTP para la web estática y `/health`, WebSocket en `/ws`, caducidad de salas y límite de intentos fallidos por IP. Sin base de datos.
+- **The server never sees content.** It only relays the WebRTC handshake (SDP and ICE candidates) between the two devices of a room.
+- **One contract.** Every message, client to server and device to device, is typed in `shared/`, so both ends change together.
+- **The other device is untrusted.** Types, sizes, ids and file names are validated on arrival, because anyone could speak the protocol.
+- **Features do not import each other freely.** `pnpm lint` checks the allowed dependencies, listed in [`docs/feature-map.md`](docs/feature-map.md).
 
-## Puesta en marcha en desarrollo
+## Getting started
 
-### Requisitos
-
-- [Node.js](https://nodejs.org/) 24 o superior
-- [pnpm](https://pnpm.io/) 12 (único gestor soportado)
-
-### Instalación
+Requirements: [Node.js](https://nodejs.org/) 24 or later and [pnpm](https://pnpm.io/) 12. No keys or environment variables are needed for development.
 
 ```bash
 git clone https://github.com/n3brrr/transfer.git
@@ -101,95 +85,100 @@ cd transfer
 pnpm install
 ```
 
-Arranca el servidor y el cliente en dos terminales:
+Start the server and the client in two terminals:
 
 ```bash
-pnpm dev:server   # servidor en http://localhost:8080
-pnpm dev:client   # Vite en http://localhost:5173 (redirige /ws al servidor)
+pnpm dev:server   # http://localhost:8080
+pnpm dev:client   # http://localhost:5173, forwards /ws to the server
 ```
 
-Para probar la transferencia necesitas dos navegadores o dos ventanas en modo privado: una crea la sala y la otra se une con el código.
-
-## Despliegue en casa
-
-Hay dos formas de ejecutarla en un PC de casa con Docker Desktop. La guía paso a paso de ambas está en [`docs/arranque.md`](docs/arranque.md).
-
-### Modo rápido: bajo demanda, solo en tu red, sin HTTPS
-
-Un solo contenedor que arrancas cuando lo necesitas y que desaparece al pararlo. No hace falta dominio ni `.env`.
-
-```bash
-docker compose -f docker-compose.local.yml up --build
-```
-
-Abre `http://IP-DE-TU-PC:8080` en el PC y en el móvil, conectados a la misma Wi-Fi (la primera vez hay que permitir el puerto 8080 en el firewall de Windows, en la red Privada). Para pararlo, `Ctrl+C`. Sin HTTPS, en el móvil no están el botón Pegar ni el aviso de pantalla encendida; el resto funciona igual y los datos van cifrados por WebRTC.
-
-### Con dominio y HTTPS
-
-Detrás de Caddy, con un dominio de [DuckDNS](https://www.duckdns.org/) y acceso solo desde la red local. En resumen:
-
-1. Copia `.env.example` a `.env` y rellena `DOMAIN`, `DUCKDNS_TOKEN` y `BIND_IP`.
-2. Arranca los contenedores:
-   ```bash
-   docker compose up -d --build
-   ```
-3. Abre `https://TU_DOMINIO` desde cualquier dispositivo de la red de casa.
-
-> ⚠️ La aplicación está pensada solo para la red de casa. No redirijas puertos del router ni actives DMZ o UPnP hacia este PC. Detalles en [`docs/seguridad.md`](docs/seguridad.md).
+To try a transfer, open two browser windows, one of them private: create the room in one and join from the other.
 
 ## Scripts
 
-| Comando             | Descripción                                                                                     |
-| ------------------- | ----------------------------------------------------------------------------------------------- |
-| `pnpm dev:server`   | Servidor en desarrollo con recarga automática (`tsx watch`), puerto 8080.                       |
-| `pnpm dev:client`   | Servidor de desarrollo de Vite con proxy de `/ws` al servidor.                                  |
-| `pnpm build`        | Compila la web en `client/dist`.                                                                |
-| `pnpm build:server` | Compila el servidor en `dist-server/` (usado por Docker).                                       |
-| `pnpm start`        | Ejecuta el servidor sirviendo `client/dist` (tras `pnpm build`).                                |
-| `pnpm test`         | Tests con Vitest. `pnpm test:coverage` mide además la cobertura.                                |
-| `pnpm test:e2e`     | Dos navegadores conectados por WebRTC. La primera vez: `pnpm exec playwright install chromium`. |
-| `pnpm typecheck`    | Comprueba los tipos de todo el proyecto.                                                        |
-| `pnpm lint`         | Formato (Prettier), fallos comunes (ESLint) y reglas de arquitectura.                           |
-| `pnpm format`       | Aplica el formato con Prettier.                                                                 |
-| `pnpm verify`       | Tipos, formato, arquitectura, tests y builds. Ejecutar antes de cada commit.                    |
+| Command              | Description                                                                                   |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| `pnpm dev:server`    | Development server with automatic reload, port 8080.                                          |
+| `pnpm dev:client`    | Vite development server, with `/ws` forwarded to the server.                                  |
+| `pnpm build`         | Builds the web app into `client/dist`.                                                        |
+| `pnpm build:server`  | Builds the server into `dist-server/` (used by Docker).                                       |
+| `pnpm start`         | Runs the server, which serves `client/dist`. Run `pnpm build` first.                          |
+| `pnpm test`          | Unit and server tests with Vitest.                                                            |
+| `pnpm test:e2e`      | Two real browsers connected over WebRTC. First time: `pnpm exec playwright install chromium`. |
+| `pnpm test:coverage` | Tests plus coverage, with minimums for the delicate modules only.                             |
+| `pnpm format`        | Formats everything with Prettier.                                                             |
+| `pnpm format:check`  | Checks the format without changing files.                                                     |
+| `pnpm lint`          | Prettier, ESLint and the architecture rules.                                                  |
+| `pnpm typecheck`     | Type-checks the whole project.                                                                |
+| `pnpm verify`        | Types, lint, tests with coverage and both builds. Run it before every commit.                 |
 
-## Seguridad
+## Quality and tests
 
-- **Datos fuera del servidor:** archivos y textos viajan por WebRTC; el servidor solo ve el saludo de conexión y no escribe nada en disco (`read_only` en Docker).
-- **Entrada no fiable:** lo que llega del otro dispositivo se valida (también las miniaturas y el nombre del dispositivo) y se sanean los nombres de archivo antes de guardarlos o mostrarlos.
-- **Cabeceras:** Content Security Policy y demás cabeceras definidas en el servidor; el WebSocket solo acepta el origen configurado.
-- **Emparejamiento:** quien crea la sala debe aceptar o rechazar a cada dispositivo que quiere unirse (60 s de margen), aunque tenga el código.
-- **Límites:** 10 salas creadas por minuto y por IP, intentos fallidos de unirse limitados por IP y minuto, y caducidad de salas.
-- **Contenedores:** la app corre como usuario sin privilegios, sin capacidades de Linux y con límites de memoria y procesos.
-- **Riesgos conocidos:** están documentados y aceptados en [`docs/seguridad.md`](docs/seguridad.md).
+Tests go where a failure would do harm without anyone noticing: rooms and expiry, attempt limits, validation of what the other device sends, chunking and flow control. The interface and WebRTC are covered by end-to-end flows with two browsers, not by mocks. [`docs/estrategia-tests.md`](docs/estrategia-tests.md) explains what is tested, what is not, and why.
 
-## Estructura del proyecto
+## Security
+
+- **Pairing:** a code is not enough. The creator accepts or rejects each device within 60 seconds.
+- **Limits:** failed attempts and room creation are limited per IP address and minute.
+- **Browser:** a Content Security Policy, and the WebSocket only accepts the configured origin.
+- **Containers:** unprivileged user, no Linux capabilities, read-only file system, memory and process limits.
+- **Known risks:** documented and accepted in [`docs/seguridad.md`](docs/seguridad.md).
+
+## Deployment
+
+It runs on a home PC with Docker, in one of two ways. [`docs/arranque.md`](docs/arranque.md) has the step-by-step guide.
+
+**On demand, local network only, no HTTPS.** No domain or `.env` needed:
+
+```bash
+docker compose -f docker-compose.local.yml up --build   # http://YOUR-PC-IP:8080
+```
+
+Without HTTPS, phones lose the Paste button and the keep-screen-on feature. Everything else works the same.
+
+**With a domain and HTTPS**, behind Caddy and [DuckDNS](https://www.duckdns.org/). Copy `.env.example` to `.env`, fill in `DOMAIN`, `DUCKDNS_TOKEN` and `BIND_IP`, then:
+
+```bash
+docker compose up -d --build   # https://YOUR_DOMAIN
+```
+
+> ⚠️ The app is meant for a home network only. Do not forward router ports or enable DMZ or UPnP towards this PC.
+
+## Project structure
 
 ```text
 transferir/
-├── client/
-│   └── src/
-│       ├── app/           # Arranque, navegación entre pantallas y cabecera
-│       ├── sala/          # Emparejar dispositivos, señalización, WebRTC y estado de la sala
-│       ├── archivos/      # Pantalla Archivos
-│       ├── texto/         # Pantalla Texto
-│       ├── transferencia/ # Motor compartido: troceado, envío, validación y miniaturas
-│       └── portapapeles/  # Copiar al portapapeles
-├── server/                # index.ts (HTTP/WebSocket) y sala/ (salas y límite de intentos)
-├── shared/                # protocolo/ y token/ (cliente y servidor)
-├── docker/                # Dockerfiles y Caddyfile
-├── docs/                  # Plan, guía de arranque y seguridad
-├── docker-compose.yml        # App + Caddy con DuckDNS (HTTPS)
-├── docker-compose.local.yml  # Modo rápido: un contenedor, solo LAN, bajo demanda
-└── .env.example              # Variables necesarias (sin valores)
+├── client/src/
+│   ├── app/           # Startup, screen navigation and header
+│   ├── sala/          # Pairing, signaling, WebRTC, room state, downloads and uploads
+│   ├── archivos/      # Files screen
+│   ├── texto/         # Text screen
+│   ├── transferencia/ # Shared engine: chunking, flow control, validation, thumbnails
+│   └── portapapeles/  # Clipboard
+├── server/            # index.ts (HTTP and WebSocket) and sala/ (rooms and attempt limits)
+├── shared/            # Protocol and token, used by client and server
+├── tests/             # Vitest tests, and e2e/ with Playwright
+├── docker/            # Dockerfiles and Caddyfile
+└── docs/              # Guides, architecture and plan
 ```
 
-## Autor
+## Documentation
 
-Desarrollado por [@n3brrr](https://github.com/n3brrr).
+All in Spanish:
 
-<div align="center">
+- [`docs/arranque.md`](docs/arranque.md): install and run it at home.
+- [`docs/architecture.md`](docs/architecture.md): decisions and the reasons behind them.
+- [`docs/estrategia-tests.md`](docs/estrategia-tests.md): what is tested, what is not, and why.
+- [`docs/seguridad.md`](docs/seguridad.md): security analysis and accepted risks.
+- [`docs/feature-map.md`](docs/feature-map.md): features, folders and allowed dependencies.
 
-Si el proyecto te resulta útil, deja una ⭐ en el repositorio.
+## Contributing
 
-</div>
+1. Branch from `dev`. `main` only receives reviewed pull requests.
+2. Keep the change to one purpose, and add a test if it fixes a bug.
+3. Run `pnpm verify`, and `pnpm test:e2e` if it touches the interface or the connection.
+4. Use [Conventional Commits](https://www.conventionalcommits.org/), written in Spanish.
+
+## License
+
+[MIT](LICENSE) © [n3brrr](https://github.com/n3brrr)
