@@ -5,13 +5,7 @@ import tseslint from 'typescript-eslint'
 // El formato es cosa de Prettier; aquí solo reglas que encuentran fallos.
 export default tseslint.config(
   {
-    ignores: [
-      '**/dist/**',
-      'dist-server/**',
-      'coverage/**',
-      'tmp/**',
-      '_archive/**',
-    ],
+    ignores: ['**/dist/**', 'dist-server/**', 'coverage/**', 'tmp/**'],
   },
   js.configs.recommended,
   tseslint.configs.recommended,

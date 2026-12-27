@@ -1,6 +1,6 @@
 # Transferir — Seguridad
 
-Revisión hecha leyendo el código (no se ha probado nada en navegador). Lo que se deduce del código, no de una ejecución, se indica así.
+Revisión hecha leyendo el código. Además, `pnpm test:e2e` comprueba en Chromium que no haya errores de CSP y que el HTML recibido se vea como texto. Lo que se deduce del código, no de una ejecución, se indica así.
 
 ## Modelo de amenazas
 
@@ -41,7 +41,7 @@ El servidor solo ve el saludo WebRTC (SDP, candidatos ICE, huellas DTLS); nunca 
 | Baja     | Un dispositivo de la LAN que falle 20 uniones/min bloquea a esa IP; 200/min en total bloquea las uniones de todos durante un minuto                                                                                               | Aceptado                                                                                                                                                       | `server/sala/limite-intentos.ts`                                                                                                    |
 | Baja     | Los códigos fallidos distinguen `not_found`/`full`/`expired`: confirma si un código existe                                                                                                                                        | Aceptado                                                                                                                                                       | `server/sala/salas.ts`                                                                                                              |
 | Baja     | `sessionStorage` guarda el código de sala y el `deviceId` (quien lo robe puede volver a una sala emparejada)                                                                                                                      | Aceptado                                                                                                                                                       | `client/src/sala/senalizacion.ts`                                                                                                   |
-| Baja     | `pnpm audit`                                                                                                                                                                                                                      | Sin vulnerabilidades conocidas                                                                                                                                 | `pnpm-lock.yaml`                                                                                                                    |
+| Baja     | `pnpm audit` (27-12-2026): un aviso, sobre el propio pnpm 12 anterior a 12.10.0 (GHSA-jg5c-8mvg-5wph). Ninguno en las dependencias de la app                                                                                      | Corregido en `main` (#13), que usa pnpm 12.31.0                                                                                                                | `package.json`, `docker/Dockerfile`                                                                                                 |
 | Baja     | Modo rápido (`docker-compose.local.yml`): la página y la señalización van por HTTP dentro de la LAN, así que quien esté en la red puede leer el código y el saludo WebRTC                                                         | Aceptado: es solo LAN, el creador acepta a cada dispositivo, y los datos van cifrados por DTLS aunque la página sea HTTP. Para HTTPS, usar el modo con DuckDNS | `docker-compose.local.yml`, `docs/arranque.md`                                                                                      |
 | Baja     | Miniatura del otro dispositivo (`thumb`): el navegador decodifica un JPEG que manda el par                                                                                                                                        | Aceptado; solo se admite una data URL `image/jpeg` con base64 estricto y 12.000 caracteres como máximo                                                         | `client/src/transferencia/validar-entrada.ts` (`sanitizeThumb`), `client/src/transferencia/miniatura.ts`                            |
 | Baja     | Nombre de dispositivo (`hello`) del otro lado: texto libre                                                                                                                                                                        | Corregido: se limpia (sin invisibles ni saltos, 30 caracteres) y React lo pinta como texto                                                                     | `client/src/transferencia/validar-entrada.ts` (`sanitizeDeviceName`)                                                                |
@@ -53,9 +53,9 @@ El servidor solo ve el saludo WebRTC (SDP, candidatos ICE, huellas DTLS); nunca 
 - **Secuestro de sala**: unirse a una sala emparejada exige token y `deviceId`; el `deviceId` nunca sale del servidor ni lo ve el otro dispositivo. Con solo el token se recibe `full`.
 - **Rutas HTTP**: se rechazan `..`, archivos que empiezan por `.`, `:` y `\0`; todo se resuelve dentro de `client/dist`.
 - **XSS**: el único `dangerouslySetInnerHTML` es la salida de `hljs.highlight` (escapa el HTML), con `format` limitado a una lista y contenido de hasta 100.000 caracteres. No hay `innerHTML`, `eval`, `Function`, `document.write` ni enlaces externos. Nombres y textos los pinta React como texto.
-- **Registro**: el servidor solo escribe el puerto y "Error inesperado (código)"; el cliente solo `console.error` de errores de oyentes. Ni tokens, ni IPs, ni contenido.
-- **Almacenamiento**: nada en `localStorage`; `sessionStorage` con `try/catch`.
-- **Docker**: contenedor `app` con usuario `node`, `read_only`, `cap_drop: ALL`, `no-new-privileges`, límites de memoria/procesos/CPU, `init`, healthcheck y sin puerto publicado. `.env` está en `.dockerignore` y `.gitignore`. `env_file` solo pasa `DOMAIN` y `DUCKDNS_TOKEN` al contenedor de Caddy (no al de la app).
+- **Registro**: el servidor solo escribe el puerto, el total de peticiones rechazadas por minuto y "Error inesperado (código)"; el cliente solo `console.error` de errores de oyentes. Ni tokens, ni IPs, ni contenido.
+- **Almacenamiento**: `localStorage` solo guarda el nombre del dispositivo; `sessionStorage`, el código de la sala y el `deviceId`. Todo con `try/catch`.
+- **Docker**: contenedor `app` con usuario `node`, `read_only`, `cap_drop: ALL`, `no-new-privileges`, límites de memoria/procesos/CPU, `init`, healthcheck y sin puerto publicado (salvo en el modo rápido, que publica el 8080 en la LAN). `.env` está en `.dockerignore` y `.gitignore`. `env_file` solo pasa `DOMAIN` y `DUCKDNS_TOKEN` al contenedor de Caddy (no al de la app).
 - **Dependencias**: `pnpm install --frozen-lockfile` en Docker, versión de pnpm fijada y `allowBuilds` solo para `esbuild`.
 
 ## Riesgos residuales aceptados
@@ -71,16 +71,14 @@ El servidor solo ve el saludo WebRTC (SDP, candidatos ICE, huellas DTLS); nunca 
 
 - Redirigir puertos del router hacia este PC, activar DMZ, UPnP o abrir el 443 en el perfil de red Pública del firewall.
 - Apuntar el dominio de DuckDNS a la IP pública. Debe apuntar siempre a la IP local.
-- Exponer el puerto 8080 de la app (`ports:` en vez de `expose:`).
+- Publicar el puerto 8080 de la app en `docker-compose.yml` (`ports:` en vez de `expose:`). El modo rápido sí lo publica, solo para la LAN.
 - Subir `.env` al repositorio, pegarlo en chats o copiar el token de DuckDNS a otros archivos.
 - Usar `docker compose down -v` (borra el certificado), o poner la app detrás de otro proxy sin revisar `TRUST_PROXY`.
 - Dar el código a nadie por un canal que no sea la propia pantalla o voz del usuario; el código vale 5 minutos.
 
 ## Mejoras futuras
 
-1. ~~Confirmar el emparejamiento en el creador~~ (hecho). Queda como mejora opcional un código de verificación entre ambos dispositivos, que además protegería frente a un servidor de señalización comprometido.
-2. ~~Fijar versiones~~ (hecho: imágenes por `@sha256:` y `caddy-dns/duckdns@v0.5.0`). Revisar de vez en cuando `pnpm audit` y actualizar los resúmenes.
-3. ~~Mover las dependencias del cliente a `devDependencies`~~ (hecho: la imagen final solo lleva `ws`).
-4. Comprobar desde otro dispositivo de la LAN y desde fuera (datos móviles) qué puertos responden; reservar la regla de firewall solo para el perfil Privado y la subred local (`-RemoteAddress LocalSubnet`).
-5. ~~Limitar por IP las salas creadas por minuto~~ (hecho: 10/min por IP; se anota el total de bloqueos por minuto, sin IPs).
-6. En Fase 2 (túnel y TURN): revisar de nuevo todo este documento; ya no valdría "solo LAN". Habría que añadir autenticación real y un TURN con credenciales temporales.
+- Código de verificación entre ambos dispositivos (opcional): protegería también frente a un servidor de señalización comprometido.
+- Revisar de vez en cuando `pnpm audit` y actualizar los resúmenes `@sha256:` de las imágenes.
+- Comprobar desde otro dispositivo de la LAN y desde fuera (datos móviles) qué puertos responden; reservar la regla de firewall solo para el perfil Privado y la subred local (`-RemoteAddress LocalSubnet`).
+- En Fase 2 (túnel y TURN): revisar de nuevo todo este documento; ya no valdría "solo LAN". Habría que añadir autenticación real y un TURN con credenciales temporales.
