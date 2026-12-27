@@ -4,6 +4,7 @@ dist-server
 .env
 .env.*
 !.env.example
+coverage
 tmp/
 .superpowers
 .claude/settings.local.json

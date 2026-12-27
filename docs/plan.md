@@ -260,7 +260,7 @@ class Rooms {
 function allowAttempt(ip: string, now?: number): boolean // sala/limite-intentos.ts, 5 fallos/min
 ```
 
-- [ ] Escribir tests (fallan):
+- [x] Escribir tests (fallan):
   - `create` + `join` con otro deviceId → `'ok'`.
   - tercer deviceId → `'full'`.
   - token inexistente → `'not_found'`.
@@ -268,9 +268,9 @@ function allowAttempt(ip: string, now?: number): boolean // sala/limite-intentos
   - `join('k7m2 xq9p')` y `join('K7M2-XQ9P')` → `'ok'` (usa `normalizeToken`).
   - `leave(B)` y `join` de B antes de 2 min → `'ok'`; después de 2 min → `'not_found'`.
   - `allowAttempt` da `false` al sexto fallo en el mismo minuto.
-- [ ] `pnpm test` → fallan.
+- [x] `pnpm test` → fallan.
 - [x] Implementar `Rooms` (un `Map` en memoria) y `allowAttempt`.
-- [ ] `pnpm test` → pasan.
+- [x] `pnpm test` → pasan.
 - [ ] Commit: `feat: salas con token`.
 
 ### Tarea 2.2: Señalización
@@ -366,13 +366,13 @@ function receiver(
 ): { push(c: ArrayBuffer): Promise<void>; finish(): void } // finish lanza error si el tamaño no cuadra
 ```
 
-- [ ] Escribir tests (fallan):
+- [x] Escribir tests (fallan):
   - un Blob de 100 KB aleatorio, troceado y recompuesto → mismos bytes.
   - un Blob de 0 bytes → 0 bloques y `finish()` sin error.
   - recibir menos bytes de los esperados → `finish()` lanza error.
-- [ ] `pnpm test` → fallan.
+- [x] `pnpm test` → fallan.
 - [x] Implementar.
-- [ ] `pnpm test` → pasan.
+- [x] `pnpm test` → pasan.
 - [ ] Commit: `feat: troceado de archivos`.
 
 ### Tarea 3.3: Enviar y recibir
@@ -472,7 +472,7 @@ function receiver(
 
 ## Cambios respecto al plan (decididos durante la construcción)
 
-- Los tests (`tests/rooms.test.ts`, `tests/chunker.test.ts` y los demás pasos de tests) siguen aplazados por indicación del usuario. Git ya está en uso: rama `dev`, commits por grupos de archivos y push tras verificar cada bloque.
+- Tests: escritos en `tests/` después del código, no antes como decía el plan. Hay más archivos de los previstos; la lista y los motivos están en `docs/estrategia-tests.md`. El límite de intentos es de 20 por minuto, no de 5. Git ya está en uso: rama `dev`, commits por grupos de archivos y push tras verificar cada bloque.
 - `pnpm-workspace.yaml` (con `allowBuilds: esbuild`): pnpm lo exige para que esbuild pueda instalarse.
 - `.dockerignore`: sin él, `COPY . .` copiaría `node_modules` de Windows a la imagen.
 - Dockerfile: `npm install -g pnpm@12.5.1` en vez de `corepack enable`, para no depender de que corepack conozca esa versión de pnpm.

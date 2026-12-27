@@ -6,7 +6,7 @@ Guía para Claude Code en este repositorio. `AGENTS.md` tiene exactamente el mis
 
 Web app personal para pasar archivos y textos entre 2 dispositivos emparejados con un token. Los datos van directos por WebRTC; el servidor solo reenvía señalización (SDP/ICE) y no guarda nada.
 
-Stack: TypeScript en todo. Cliente: Vite + React + Tailwind. Servidor: Node 24 + `ws`. Tests: Vitest (aplazados). Despliegue: Docker Compose + Caddy en el PC del usuario.
+Stack: TypeScript en todo. Cliente: Vite + React + Tailwind. Servidor: Node 24 + `ws`. Tests: Vitest. Despliegue: Docker Compose + Caddy en el PC del usuario.
 
 ## Verificación y comandos
 
@@ -32,7 +32,7 @@ client/src/
   texto/                  pantalla Texto
   transferencia/          motor compartido: troceado, envío, validación, formatos, miniaturas
   portapapeles/           copiar al portapapeles
-tests/                    todos los tests (aplazados)
+tests/                    todos los tests
 docker/                   Dockerfiles y Caddyfile
 docs/                     plan, arquitectura, mapa de features, flujo de trabajo, runbooks
 ```
@@ -46,7 +46,7 @@ Mapa de features con dependencias: `docs/feature-map.md`. Decisiones y su porqu�
 - **Dependencias:** no añadir ninguna que no esté en el plan sin preguntar.
 - **Git:** trabajar en `dev` (o en la rama de trabajo que indique el usuario). Nunca commit directo en `main`; el merge a `main` solo lo pide el usuario. Añadir archivos por ruta, nunca `git add .` ni `git add -A`. Conventional Commits en español, máximo 72 caracteres. Push tras verificar.
 - **Temporales:** scripts y pruebas en `tmp/` (ignorado por git). Vaciarla antes del commit.
-- **Tests:** no crear archivos de test hasta que el usuario lo pida. Cuando existan, van en `tests/`, nunca junto al código.
+- **Tests:** van en `tests/`, nunca junto al código. Qué merece un test y qué no: `docs/estrategia-tests.md`.
 - **Entrada no fiable:** lo que llega del otro dispositivo se valida siempre (`client/src/transferencia/validar-entrada.ts`). Mensajes nuevos: añadir el tipo en `shared/protocolo/protocol.ts` y validarlo al recibir.
 - **Privacidad:** el servidor no guarda ni registra contenido. No loguear tokens completos. Secretos solo en `.env`.
 - **Red:** el puerto 443 es solo para la red de casa. Nunca redirigir puertos ni usar DMZ/UPnP (`docs/seguridad.md`).
@@ -61,6 +61,7 @@ Las reglas completas (flujo por tareas, git, tests, entorno) están en `docs/flu
 - `docs/flujo-de-trabajo.md`: reglas completas de trabajo, git y tests.
 - `docs/plan.md`: plan por pantallas, con el mapa de archivos.
 - `docs/architecture.md`: decisiones y restricciones con su porqué.
+- `docs/estrategia-tests.md`: qué se prueba, qué no y por qué.
 - `docs/feature-map.md`: features, carpetas, tests y dependencias.
 - `docs/runbooks/`: reproducir bugs, verificar cambios y depurar.
 - `docs/arranque.md`: cómo arrancarlo en casa. `docs/seguridad.md`: análisis de seguridad y riesgos aceptados.
@@ -70,4 +71,4 @@ Las reglas completas (flujo por tareas, git, tests, entorno) están en `docs/flu
 
 - Fases 0 a 5.1 escritas y probadas. Lo que cambió respecto al plan está en "Cambios respecto al plan" de `docs/plan.md`.
 - Tareas 5.2 (puesta en marcha) y 5.3 (prueba final) son manuales.
-- Tests aplazados por indicación del usuario.
+- Tests escritos para lo delicado; qué se prueba y qué no, en `docs/estrategia-tests.md`.
