@@ -38,7 +38,7 @@ Límites conocidos:
 
 - Solo Chromium. Safari y Firefox se comprueban a mano.
 - Caben 10 salas por minuto (límite del servidor): los 9 tests actuales dejan sitio para uno más antes de repartirlos.
-- Tarda unos 40 s, así que no está en `pnpm verify`. El CI lo ejecuta en cada PR.
+- Tarda unos 40 s, así que no está en `pnpm verify`. El CI lo ejecuta en cada PR, pero GitHub solo exige `test` para fusionar: hay que mirar el resultado de `e2e` antes.
 
 ## Qué no se prueba
 
