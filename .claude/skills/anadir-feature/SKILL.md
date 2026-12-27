@@ -13,7 +13,7 @@ Antes de empezar, leer `docs/feature-map.md` (dependencias) y `docs/architecture
    - Ninguna feature importa de `app/`.
    - `pnpm lint` comprueba estas reglas (chequeo de arquitectura); si falla, mover el código, no desactivar la regla.
 3. **Nombres.** Componentes `PascalCase.tsx` (`PantallaNueva.tsx`). Módulos `.ts` en kebab-case. Sin sufijos `old`, `new`, `v2`, `final`, `temp`.
-4. **Conectarla.** Si tiene pantalla, enrutarla desde `client/src/app/App.tsx` (navegación) y, si tiene pestaña, desde `client/src/app/CabeceraPestanas.tsx`.
+4. **Conectarla.** Si tiene pantalla, enrutarla desde `client/src/app/App.tsx` (navegación) o, si vive dentro de la sala, `client/src/app/SalaAbierta.tsx` y, si tiene pestaña, desde `client/src/app/CabeceraPestanas.tsx`.
 5. **Documentar.** Añadir una fila a `docs/feature-map.md`. Si tiene lógica no obvia, crear un `CLAUDE.md` local de 10 a 30 líneas en su carpeta (propósito, invariantes, trampas).
 6. **Plan.** Si la feature no está en `docs/plan.md`, parar y preguntar antes de implementarla: el plan manda y no se añaden funcionalidades por iniciativa propia.
 7. **Verificar.** `pnpm verify` y comprobación manual (ver skill `verificar-cambios`).

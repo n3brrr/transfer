@@ -6,7 +6,7 @@ Cada decisión incluye su porqué. Si una cambia, actualizar también `docs/plan
 
 - **Tres capas.** El servidor (`server/`) solo empareja dispositivos y reenvía `signal` (SDP/ICE). Nunca ve contenido. Los datos van por un `RTCDataChannel` abierto por `client/src/sala/conexion-webrtc.ts`.
 - **Contrato único** en `shared/protocolo/protocol.ts`: `ToServer`/`FromServer` (cliente↔servidor por WebSocket en `/ws`) y `PeerMsg` (dispositivo↔dispositivo, JSON; los bloques de archivo van en binario).
-- **Estado central en el cliente:** `client/src/sala/use-sala.ts` une señalización, canal WebRTC, lista compartida, colas de descarga, latido, reanudación y reconexión. Las pantallas solo pintan lo que devuelve.
+- **Estado central en el cliente:** `client/src/sala/use-conexion.ts` crea, recupera y cierra la sala; `client/src/sala/use-sala.ts` une el canal con la lista compartida, las descargas, los envíos y el latido, cada uno en su módulo. Las pantallas solo pintan lo que devuelve.
 
 ## Decisiones
 
