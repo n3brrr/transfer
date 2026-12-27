@@ -224,7 +224,7 @@ export default function Inicio({
           onSubmit={(e) => {
             e.preventDefault()
             if (listo && ocupado === null)
-              lanzar('unirse', () => onUnirse(codigo))
+              void lanzar('unirse', () => onUnirse(codigo))
           }}
         >
           <label htmlFor="codigo" className="text-sm font-medium">

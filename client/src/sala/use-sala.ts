@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps -- las funciones internas solo usan refs y setters: una copia antigua sirve igual */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { PeerMsg } from '../../../shared/protocolo/protocol'
 import { randomId } from '../../../shared/token/token'

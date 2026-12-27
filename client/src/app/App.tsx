@@ -518,6 +518,7 @@ export default function App() {
       void entrar(codigo).then(
         (f) => f && f !== 'cancelado' && cerrar(MENSAJES[f] ?? SIN_SERVIDOR),
       )
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- solo al arrancar la app
   }, [])
 
   if (pantalla === 'sala' && channel)

@@ -13,7 +13,7 @@ export async function copiarTexto(texto: string): Promise<boolean> {
     document.body.appendChild(area)
     area.select()
     area.setSelectionRange(0, texto.length)
-    let ok = false
+    let ok: boolean
     try {
       ok = document.execCommand('copy')
     } catch {
