@@ -75,6 +75,8 @@ Aplican siempre, sea Claude u otro modelo.
 - Rama de trabajo (p. ej. `feat/...`, `chore/...`, `test/...`): una por cambio, creada desde `main` actualizada. No hace falta pedir permiso para crearla.
 - Todo vuelve a `main` por PR. El merge, **solo cuando el usuario lo diga**.
 - `dev` ya no se usa.
+- GitHub solo permite fusionar con squash. Por eso, un PR abierto encima de otro da conflictos falsos cuando se fusiona el de abajo: evitar apilarlos. Si ya ha pasado, fusionar `main` en la rama usando como base la punta que tenía el PR fusionado (`git merge-tree --write-tree --merge-base=<punta> HEAD origin/main`), nunca con `rebase` ni push forzado.
+- Tras una fusión: actualizar `main` y ejecutar `pnpm install` si ha cambiado `pnpm-lock.yaml`.
 
 **Cuándo hacer commit**
 
