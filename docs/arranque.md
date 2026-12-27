@@ -203,7 +203,7 @@ El certificado se renueva solo.
 
 ## Probarlo sin Docker (solo para desarrollo)
 
-Necesitas Node 24 y pnpm: `npm install -g pnpm@12.5.1`.
+Necesitas Node 24 y pnpm: `npm install -g pnpm@12.31.0`.
 
 ```
 pnpm install
