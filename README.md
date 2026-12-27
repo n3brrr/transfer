@@ -174,7 +174,7 @@ All in Spanish:
 
 ## Contributing
 
-1. Branch from `dev`. `main` only receives reviewed pull requests.
+1. Branch from `main` and open a pull request to it. `main` only receives reviewed pull requests.
 2. Keep the change to one purpose, and add a test if it fixes a bug.
 3. Run `pnpm verify`, and `pnpm test:e2e` if it touches the interface or the connection.
 4. Use [Conventional Commits](https://www.conventionalcommits.org/), written in Spanish.

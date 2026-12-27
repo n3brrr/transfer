@@ -44,7 +44,7 @@ Mapa de features con dependencias: `docs/feature-map.md`. Decisiones y su porqu�
 - **Plan:** seguir `docs/plan.md` en orden. Una tarea a la vez. Marcar `- [x]` en el mismo commit.
 - **Alcance:** tocar solo los archivos de la tarea, con rutas exactas. No renombrar ni mover sin aprobación. Ante una decisión que falta o un fallo repetido: parar y preguntar.
 - **Dependencias:** no añadir ninguna que no esté en el plan sin preguntar.
-- **Git:** trabajar en `dev` (o en la rama de trabajo que indique el usuario). Nunca commit directo en `main`; el merge a `main` solo lo pide el usuario. Añadir archivos por ruta, nunca `git add .` ni `git add -A`. Conventional Commits en español, máximo 72 caracteres. Push tras verificar.
+- **Git:** cada cambio va en su rama de trabajo, creada desde `main` actualizada, y vuelve por PR a `main`. Nunca commit directo en `main`; el merge solo lo decide el usuario. Añadir archivos por ruta, nunca `git add .` ni `git add -A`. Conventional Commits en español, máximo 72 caracteres. Push tras verificar.
 - **Temporales:** scripts y pruebas en `tmp/` (ignorado por git). Vaciarla antes del commit.
 - **Tests:** van en `tests/`, nunca junto al código. Qué merece un test y qué no: `docs/estrategia-tests.md`.
 - **Entrada no fiable:** lo que llega del otro dispositivo se valida siempre (`client/src/transferencia/validar-entrada.ts`). Mensajes nuevos: añadir el tipo en `shared/protocolo/protocol.ts` y validarlo al recibir.
