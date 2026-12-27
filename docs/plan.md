@@ -472,7 +472,7 @@ function receiver(
 
 ## Cambios respecto al plan (decididos durante la construcción)
 
-- Archivos divididos después del plan: `use-sala.ts` y `App.tsx` reparten su lógica en `client/src/sala/` (lista en `client/src/sala/CLAUDE.md`).
+- Archivos divididos después del plan: `use-sala.ts` y `App.tsx` reparten su lógica en `client/src/sala/` (lista en `client/src/sala/CLAUDE.md`); las pantallas `PantallaArchivos.tsx` y `PantallaTexto.tsx`, en su misma carpeta.
 - Tests: escritos en `tests/` después del código, no antes como decía el plan. Hay más archivos de los previstos; la lista y los motivos están en `docs/estrategia-tests.md`. El límite de intentos es de 20 por minuto, no de 5. Git ya está en uso: rama `dev`, commits por grupos de archivos y push tras verificar cada bloque.
 - `pnpm-workspace.yaml` (con `allowBuilds: esbuild`): pnpm lo exige para que esbuild pueda instalarse.
 - `.dockerignore`: sin él, `COPY . .` copiaría `node_modules` de Windows a la imagen.
