@@ -6,17 +6,17 @@
 pnpm verify
 ```
 
-Ejecuta, en este orden: `typecheck` (tipos), `lint` (Prettier y chequeo de arquitectura), `test:coverage` (Vitest) y los dos builds (`build` y `build:server`). Si cualquiera falla, el cambio no se commitea.
+Ejecuta, en este orden: `typecheck` (tipos), `lint` (Prettier, ESLint y chequeo de arquitectura), `test:coverage` (Vitest) y los dos builds (`build` y `build:server`). Si cualquiera falla, el cambio no se commitea.
 
 Estado de cada paso y qué comprueba realmente:
 
-| Paso           | Qué comprueba                                   | Límite                                                                     |
-| -------------- | ----------------------------------------------- | -------------------------------------------------------------------------- |
-| `typecheck`    | Tipos de todo el proyecto.                      | No detecta fallos en tiempo de ejecución.                                  |
-| `lint`         | Formato y reglas de dependencia entre features. | No hay ESLint: no comprueba estilo de código ni bugs.                      |
-| `test`         | Vitest.                                         | No cubre la interfaz ni WebRTC. Falla si baja la cobertura de lo delicado. |
-| `build`        | Compila el cliente con Vite.                    | Detecta imports rotos, no comportamiento.                                  |
-| `build:server` | Compila el servidor.                            | Igual que el anterior.                                                     |
+| Paso           | Qué comprueba                                  | Límite                                                                     |
+| -------------- | ---------------------------------------------- | -------------------------------------------------------------------------- |
+| `typecheck`    | Tipos de todo el proyecto.                     | No detecta fallos en tiempo de ejecución.                                  |
+| `lint`         | Formato, ESLint y dependencias entre features. | ESLint detecta fallos comunes, no de lógica.                               |
+| `test`         | Vitest.                                        | No cubre la interfaz ni WebRTC. Falla si baja la cobertura de lo delicado. |
+| `build`        | Compila el cliente con Vite.                   | Detecta imports rotos, no comportamiento.                                  |
+| `build:server` | Compila el servidor.                           | Igual que el anterior.                                                     |
 
 ## Verificación manual (cuando afecta a la interfaz o a la conexión)
 
