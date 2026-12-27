@@ -21,12 +21,30 @@ Tres preguntas antes de añadir uno:
 | Guardado en carpeta | `tests/guardar-archivo.test.ts`                           | Pisar un archivo del usuario no tiene vuelta atrás.                                                                                        |
 | Servidor            | `tests/servidor.test.ts`                                  | Servidor real por HTTP y WebSocket: rutas fuera de la carpeta, origen ajeno y nada de señales antes de aceptar.                            |
 
+## E2E con dos navegadores
+
+`pnpm test:e2e` abre dos procesos de Chromium, un PC y un móvil de 360 px, y los conecta por WebRTC real a través del servidor real y con la web compilada. Es la única forma de probar la negociación, el estado de la sala y las pantallas juntas. Son pocos y cada uno recorre un flujo completo (`tests/e2e/transferir.spec.ts`):
+
+- Archivos en los dos sentidos, comparados por hash; uno de 20 MB para forzar el control de flujo.
+- Varios archivos en cola, cancelar y volver a pedir.
+- Reanudar tras un corte y avisar si el otro dispositivo desaparece.
+- Textos: compartir, editar y quitar. El HTML recibido se ve como texto.
+- Rechazar a un dispositivo, recargar la página y salir.
+
+Además, cualquier error en la consola, también los de la CSP, hace fallar el test.
+
+Límites conocidos:
+
+- Solo Chromium. Safari y Firefox se comprueban a mano.
+- Caben 10 salas por minuto (límite del servidor): por encima de 9 tests hay que repartirlos.
+- Tarda unos 40 s, así que no está en `pnpm verify`. El CI lo ejecuta en cada PR.
+
 ## Qué no se prueba
 
 | Qué                                            | Por qué no                                                                                                         |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Textos, colores y maquetación                  | Cambian a menudo y el fallo se ve. Un test solo obligaría a cambiar dos sitios.                                    |
-| `use-sala.ts` y los componentes, con unitarios | Habría que simular React, WebRTC y el disco: se probaría la simulación.                                            |
+| `use-sala.ts` y los componentes, con unitarios | Habría que simular React, WebRTC y el disco: se probaría la simulación. Los cubre el e2e.                          |
 | WebRTC con una `RTCPeerConnection` falsa       | Lo que falla de verdad es la negociación entre navegadores, y una falsa no la tiene.                               |
 | `formatSize` y `formatEta`                     | Solo presentación: un error se ve y no rompe nada.                                                                 |
 | Generador de QR                                | Comprobarlo bien exige un lector de QR, otra dependencia. Es código cerrado: se comprueba con un móvil si se toca. |
@@ -37,6 +55,8 @@ Tres preguntas antes de añadir uno:
 ## Cobertura
 
 `pnpm test:coverage` la mide y deja el detalle en `coverage/`. **No hay un objetivo global**: subirlo empujaría a escribir tests de componentes que no protegen nada. Solo tienen mínimo los módulos delicados (`vitest.config.ts`): salas, límites, token, mensajes, validación y troceado.
+
+El informe solo cuenta los unitarios (23 % de las líneas). Los e2e se midieron aparte una vez, el 27-12-2026: recorren el 75 % de las líneas del cliente, 66 % de `use-sala.ts` y 77 % de `App.tsx`. No se mide en cada ejecución porque exigiría otra dependencia. Lo que queda fuera son sobre todo pegar y arrastrar archivos, los mensajes de error y el portapapeles.
 
 La cobertura dice qué líneas se ejecutan, no si el test detectaría un fallo. Por eso, al escribir un test, romper el código a propósito y ver que falla.
 

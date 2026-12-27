@@ -11,7 +11,7 @@ Stack: TypeScript en todo. Cliente: Vite + React + Tailwind. Servidor: Node 24 +
 ## Verificación y comandos
 
 - **Comando único:** `pnpm verify` (tipos, formato, ESLint, arquitectura, tests y builds). Ejecutarlo antes de cada commit.
-- Por partes: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, `pnpm build:server`.
+- Por partes: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:e2e` (dos navegadores; fuera de `verify`), `pnpm build`, `pnpm build:server`.
 - Desarrollo: `pnpm dev:server` (puerto 8080) y `pnpm dev:client` (Vite con proxy de `/ws`). `pnpm start` sirve `client/dist` tras `pnpm build`.
 - Gestor: **pnpm**. Nunca `npm` ni `yarn`. Nada global sin preguntar.
 

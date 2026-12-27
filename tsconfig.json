@@ -18,6 +18,7 @@
     "client/src",
     "tests",
     "vitest.config.ts",
+    "playwright.config.ts",
     "client/vite.config.ts"
   ]
 }

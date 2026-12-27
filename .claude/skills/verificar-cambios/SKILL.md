@@ -7,7 +7,7 @@ description: Usar antes de dar por terminado un cambio en Transferir o antes de 
 
 1. Ejecutar `pnpm verify` desde la raíz. Si falla, leer el primer error y corregirlo; no seguir con otros cambios hasta que pase.
 2. Si el fallo es de formato (`lint`), ejecutar `pnpm format` y volver a `pnpm verify`.
-3. Si el cambio toca `client/src/sala/`, `client/src/transferencia/`, `server/` o `shared/protocolo/`, comprobar a mano: `pnpm dev:server` y `pnpm dev:client`, dos ventanas, crear sala, unirse, enviar un archivo y un texto.
+3. Si el cambio toca `client/src/sala/`, `client/src/transferencia/`, `server/` o `shared/protocolo/`, ejecutar `pnpm test:e2e`. Lo que no cubra, a mano con dos ventanas.
 4. Si el cambio toca la interfaz, comprobar la vista a 360 px en DevTools.
 5. Confirmar que `tmp/` está vacía o no existe.
 6. Informar del resultado de cada comando, tal cual. Si algo no se pudo comprobar, decirlo.

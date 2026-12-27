@@ -81,7 +81,10 @@ export function connectPeer(
         limpiar()
         reject(err)
       } else {
-        canal?.close()
+        // Sin red, canal.close() espera a que el otro lado conteste y su evento no llega: se corta la conexión
+        // entera y se avisa a mano (el estándar no obliga a emitir 'close' en el canal al cerrar la conexión)
+        limpiar()
+        canal?.dispatchEvent(new Event('close'))
       }
     }
 
@@ -103,9 +106,13 @@ export function connectPeer(
         const guardados = tempranos.get(ch)
         if (guardados && guardados.length < MAX_TEMPRANOS) guardados.push(e)
       })
-      ch.addEventListener('close', () =>
-        settled ? limpiar() : fallar(new Error('El canal se cerró')),
-      )
+      let cerrado = false
+      ch.addEventListener('close', (e) => {
+        if (cerrado) return e.stopImmediatePropagation() // ya se avisó a mano en fallar()
+        cerrado = true
+        if (settled) limpiar()
+        else fallar(new Error('El canal se cerró'))
+      })
       if (ch.readyState === 'open') abierto(ch)
       else ch.addEventListener('open', () => abierto(ch), { once: true })
     }
