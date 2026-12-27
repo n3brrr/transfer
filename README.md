@@ -139,16 +139,19 @@ Detrás de Caddy, con un dominio de [DuckDNS](https://www.duckdns.org/) y acceso
 
 ## Scripts
 
-| Comando             | Descripción                                                               |
-| ------------------- | ------------------------------------------------------------------------- |
-| `pnpm dev:server`   | Servidor en desarrollo con recarga automática (`tsx watch`), puerto 8080. |
-| `pnpm dev:client`   | Servidor de desarrollo de Vite con proxy de `/ws` al servidor.            |
-| `pnpm build`        | Compila la web en `client/dist`.                                          |
-| `pnpm build:server` | Compila el servidor en `dist-server/` (usado por Docker).                 |
-| `pnpm start`        | Ejecuta el servidor sirviendo `client/dist` (tras `pnpm build`).          |
-| `pnpm test`         | Ejecuta Vitest. Los tests están aplazados por ahora.                      |
-| `pnpm typecheck`    | Comprueba los tipos de todo el proyecto (`tsc --noEmit`).                 |
-| `pnpm lint`         | Comprueba el formato con Prettier. Es lo que ejecuta el CI en cada PR.    |
+| Comando             | Descripción                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------- |
+| `pnpm dev:server`   | Servidor en desarrollo con recarga automática (`tsx watch`), puerto 8080.                       |
+| `pnpm dev:client`   | Servidor de desarrollo de Vite con proxy de `/ws` al servidor.                                  |
+| `pnpm build`        | Compila la web en `client/dist`.                                                                |
+| `pnpm build:server` | Compila el servidor en `dist-server/` (usado por Docker).                                       |
+| `pnpm start`        | Ejecuta el servidor sirviendo `client/dist` (tras `pnpm build`).                                |
+| `pnpm test`         | Tests con Vitest. `pnpm test:coverage` mide además la cobertura.                                |
+| `pnpm test:e2e`     | Dos navegadores conectados por WebRTC. La primera vez: `pnpm exec playwright install chromium`. |
+| `pnpm typecheck`    | Comprueba los tipos de todo el proyecto.                                                        |
+| `pnpm lint`         | Formato (Prettier), fallos comunes (ESLint) y reglas de arquitectura.                           |
+| `pnpm format`       | Aplica el formato con Prettier.                                                                 |
+| `pnpm verify`       | Tipos, formato, arquitectura, tests y builds. Ejecutar antes de cada commit.                    |
 
 ## Seguridad
 
@@ -166,13 +169,14 @@ Detrás de Caddy, con un dominio de [DuckDNS](https://www.duckdns.org/) y acceso
 transferir/
 ├── client/
 │   └── src/
-│       ├── screens/       # Pantallas: Inicio, Sala creada, Archivos, Texto
-│       ├── ui/            # Piezas reutilizables (cabecera, QR, portapapeles…)
-│       ├── net/           # Señalización WebSocket y conexión WebRTC
-│       ├── files/         # Troceado, transferencia, validación y miniaturas
-│       └── state/         # Estado de la sala y de los mensajes
-├── server/                # Salas, límite de intentos y servidor HTTP/WebSocket
-├── shared/                # Protocolo y generación de tokens (cliente y servidor)
+│       ├── app/           # Arranque, navegación entre pantallas y cabecera
+│       ├── sala/          # Emparejar dispositivos, señalización, WebRTC y estado de la sala
+│       ├── archivos/      # Pantalla Archivos
+│       ├── texto/         # Pantalla Texto
+│       ├── transferencia/ # Motor compartido: troceado, envío, validación y miniaturas
+│       └── portapapeles/  # Copiar al portapapeles
+├── server/                # index.ts (HTTP/WebSocket) y sala/ (salas y límite de intentos)
+├── shared/                # protocolo/ y token/ (cliente y servidor)
 ├── docker/                # Dockerfiles y Caddyfile
 ├── docs/                  # Plan, guía de arranque y seguridad
 ├── docker-compose.yml        # App + Caddy con DuckDNS (HTTPS)
