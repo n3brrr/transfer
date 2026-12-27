@@ -476,7 +476,7 @@ function receiver(
 - Tests: escritos en `tests/` después del código, no antes como decía el plan. Hay más archivos de los previstos; la lista y los motivos están en `docs/estrategia-tests.md`. El límite de intentos es de 20 por minuto, no de 5. Git ya está en uso: rama `dev`, commits por grupos de archivos y push tras verificar cada bloque.
 - `pnpm-workspace.yaml` (con `allowBuilds: esbuild`): pnpm lo exige para que esbuild pueda instalarse.
 - `.dockerignore`: sin él, `COPY . .` copiaría `node_modules` de Windows a la imagen.
-- Dockerfile: `npm install -g pnpm@12.5.1` en vez de `corepack enable`, para no depender de que corepack conozca esa versión de pnpm.
+- Dockerfile: `npm install -g pnpm@12.31.0` en vez de `corepack enable`, para no depender de que corepack conozca esa versión de pnpm.
 - `server/sala/limite-intentos.ts`: además de `allowAttempt(ip, now?)` exporta `registerFailure(ip, now?)`. El plan solo definía la primera y no había cómo contar los fallos.
 - `server/sala/salas.ts`: añade `sweep()`, que cierra las salas cuya espera ha terminado (se llama sola cada 15 s). Una sala sin emparejar se cierra al salir su creador; una emparejada espera 2 min.
 - `shared/token/token.ts`: añade `randomId()`; `crypto.randomUUID` no existe en páginas sin HTTPS.
